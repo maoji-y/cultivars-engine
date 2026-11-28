@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_covariances.py
+# filepath: /src/cultivars_engine/_internals/_covariances.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -27,7 +27,7 @@ sampling covariance of unrestricted least squares, held as its two
 Kronecker factors. :class:`_PosteriorCovariance` is the posterior covariance
 of an equation-by-equation fit under a prior, held as one block per
 equation. Both satisfy the protocol in
-:mod:`~cultivars.engine._internals._inferences`, which is all a result ever
+:mod:`~cultivars_engine._internals._inferences`, which is all a result ever
 sees: standard errors, ratios, tail areas, intervals, and Wald tests come out
 of either the same way.
 
@@ -213,7 +213,7 @@ class _CoefficientCovariance:
                 result so the test says what it tested.
 
         Returns:
-            A :class:`~cultivars.engine._internals._tests._WaldTest` with
+            A :class:`~cultivars_engine._internals._tests._WaldTest` with
             degrees of freedom equal to the number of restrictions.
 
         Raises:
@@ -258,7 +258,7 @@ class _CoefficientCovariance:
             null: Plain-language statement of the hypothesis.
 
         Returns:
-            A :class:`~cultivars.engine._internals._tests._WaldTest` with ``q`` degrees of freedom.
+            A :class:`~cultivars_engine._internals._tests._WaldTest` with ``q`` degrees of freedom.
 
         Raises:
             DimensionError: If the matrix has the wrong width or no rows.
@@ -441,7 +441,7 @@ class _PosteriorCovariance:
             null: Plain-language statement of the hypothesis.
 
         Returns:
-            A :class:`~cultivars.engine._internals._tests._WaldTest` with ``q`` degrees of freedom.
+            A :class:`~cultivars_engine._internals._tests._WaldTest` with ``q`` degrees of freedom.
 
         Raises:
             DimensionError: If the matrix has the wrong width or no rows.
@@ -475,7 +475,7 @@ class _PosteriorCovariance:
             null: Plain-language statement of the hypothesis.
 
         Returns:
-            A :class:`~cultivars.engine._internals._tests._WaldTest` with one
+            A :class:`~cultivars_engine._internals._tests._WaldTest` with one
             degree of freedom per cell.
 
         Raises:

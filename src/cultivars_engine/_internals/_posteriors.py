@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_posteriors.py
+# filepath: /src/cultivars_engine/_internals/_posteriors.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -22,7 +22,7 @@
 """Posterior records: what a sampler returns once its draws are packed.
 
 A sampler in this package produces a *fit* record of raw draws
-(:mod:`~cultivars.engine._internals._fits`). A posterior record is that fit
+(:mod:`~cultivars_engine._internals._fits`). A posterior record is that fit
 made usable: the draws under the names a user reads, the bookkeeping of the
 run, and every derived quantity as a property or method of the draws. Posterior
 means, pointwise bands, the parameter record at the posterior mean, the
@@ -69,11 +69,11 @@ Layout. The three draw-based records are re-exported under public names:
 :class:`~cultivars.multivariate.structural.perturbation.PerturbationDSGEPosterior`
 from :mod:`cultivars.multivariate.structural.perturbation`. The conjugate
 record is built by the Normal-inverse-Wishart update in
-:mod:`~cultivars.engine._internals._solvers`. The summary, series, and
+:mod:`~cultivars_engine._internals._solvers`. The summary, series, and
 convergence behavior comes from the mixins in
-:mod:`~cultivars.engine._internals._mixins`; the state-space emitters are in
-:mod:`~cultivars.engine._internals._emitters` and the simulators in
-:mod:`~cultivars.engine._internals._simulators`.
+:mod:`~cultivars_engine._internals._mixins`; the state-space emitters are in
+:mod:`~cultivars_engine._internals._emitters` and the simulators in
+:mod:`~cultivars_engine._internals._simulators`.
 
 References:
     Geweke, J. (1999). Using simulation methods for Bayesian econometric
@@ -141,7 +141,7 @@ class _ConjugatePosterior:
     r"""Joint Normal-inverse-Wishart posterior over ``(B, Sigma)``.
 
     The conjugate counterpart of
-    :class:`~cultivars.engine._internals._covariances._PosteriorCovariance`,
+    :class:`~cultivars_engine._internals._covariances._PosteriorCovariance`,
     and it holds Kronecker factors again because conjugacy is exactly the
     condition under which they exist: with the prior variance factoring as
     :math:`\Sigma \otimes \Omega`, the posterior of the coefficient matrix
@@ -171,7 +171,7 @@ class _ConjugatePosterior:
 
     Note:
         The record is a plain container. It is built by the conjugate
-        update in :mod:`~cultivars.engine._internals._solvers` and validates
+        update in :mod:`~cultivars_engine._internals._solvers` and validates
         nothing itself. As with every frozen record that holds arrays, ``==``
         raises ``ValueError`` and ``hash`` raises ``TypeError``.
 
@@ -290,14 +290,14 @@ class _SVPosterior(_SummaryMixin, _SeriesMixin, _ConvergenceMixin):
     into the model.
 
     See Also:
-        * :class:`~cultivars.engine._internals._fits._VolatilityDrawsFit`
-          and :class:`~cultivars.engine._internals._fits._ParticleChainFit`
+        * :class:`~cultivars_engine._internals._fits._VolatilityDrawsFit`
+          and :class:`~cultivars_engine._internals._fits._ParticleChainFit`
           -- the raw sampler outputs this record is assembled from.
         * :class:`_UCSVPosterior` -- the random-walk-volatility counterpart.
 
     Example:
         >>> import numpy as np
-        >>> from cultivars.engine._internals._simulators import _simulate_stochastic_volatility
+        >>> from cultivars_engine._internals._simulators import _simulate_stochastic_volatility
         >>> from cultivars.univariate.stochastic_volatility import SV
         >>> rng = np.random.default_rng(0)
         >>> y, _ = _simulate_stochastic_volatility(
@@ -519,7 +519,7 @@ class _SVPosterior(_SummaryMixin, _SeriesMixin, _ConvergenceMixin):
 
         Returns:
             A
-            :class:`~cultivars.engine._internals._parameters._StochasticVolatilityParameters`
+            :class:`~cultivars_engine._internals._parameters._StochasticVolatilityParameters`
             at the posterior means.
         """
         return _StochasticVolatilityParameters(
@@ -911,7 +911,7 @@ class _UCSVPosterior(_SummaryMixin, _SeriesMixin, _ConvergenceMixin):
 
         Returns:
             A
-            :class:`~cultivars.engine._internals._parameters._TrendVolatilityParameters`
+            :class:`~cultivars_engine._internals._parameters._TrendVolatilityParameters`
             holding the means of the two step variances and the posterior means
             of the trend and of both log variances at the first date.
         """

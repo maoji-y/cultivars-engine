@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_coefficients.py
+# filepath: /src/cultivars_engine/_internals/_coefficients.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -22,7 +22,7 @@
 """Mean coefficients: a conditional-mean draw on its natural scale.
 
 One record, :class:`_MeanCoefficients`. The mean layers in
-:mod:`~cultivars.engine._internals._means` optimize in search coordinates that
+:mod:`~cultivars_engine._internals._means` optimize in search coordinates that
 need not be the coefficients themselves, and they need one shape in which to
 hand the implied intercept, autoregressive, and moving-average coefficients to
 the objectives, the fit records, and the summaries. This is that shape.

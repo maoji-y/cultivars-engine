@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_models.py
+# filepath: /src/cultivars_engine/_internals/_models.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -24,7 +24,7 @@
 Two hierarchies live here, and they are deliberately separate.
 
 Results inherit a single linear chain of *field* bases -- ``_Result`` then
-:class:`~cultivars.engine._internals._results._MeanResult` -- because multiple
+:class:`~cultivars_engine._internals._results._MeanResult` -- because multiple
 slotted dataclass bases that each declare fields raise
 ``TypeError: multiple bases have instance lay-out conflict``. Anything optional
 is a *behavior* mixin with ``__slots__ = ()`` and no fields of its own; the
@@ -37,12 +37,12 @@ so no public constructor re-implements either.
 A family base also owns its estimation: ``_build_objective`` assembles the
 optimizer surface from the validated specification, and ``_fit_family`` runs it
 and packs the raw outputs into a record from
-:mod:`cultivars.engine._internals._fits`. The fit records carry no estimation logic of
+:mod:`cultivars_engine._internals._fits`. The fit records carry no estimation logic of
 their own, so the specification is never destructured into a foreign call
 signature.
 
 These bases implement the structural contracts in
-:mod:`cultivars.engine._core._protocols` without importing them: the protocols are
+:mod:`cultivars_engine._core._protocols` without importing them: the protocols are
 duck-typed, so the relationship is checked by ``isinstance`` at runtime and by
 ``mypy`` statically, with no import edge in either direction.
 """
@@ -408,7 +408,7 @@ class _AutoRegressionModel[R](_UnivariateModel[R]):
         ``n - p`` and the reported likelihood is the conditional one.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._AutoRegressionFit`.
+            The packed :class:`~cultivars_engine._internals._fits._AutoRegressionFit`.
         """
         y, order, trend = self.endog, self._order, self._trend
         target, regressors, eff = _conditional_design(y, order, trend)
@@ -835,9 +835,9 @@ class _ConditionalVarianceModel[R](_UnivariateModel[R]):
         output, which a matrix product does not.
 
         Returns:
-            A :class:`~cultivars.engine._internals._means._LinearMean` when
+            A :class:`~cultivars_engine._internals._means._LinearMean` when
             ``ma_lags == 0``, else an
-            :class:`~cultivars.engine._internals._means._ARMAMean`.
+            :class:`~cultivars_engine._internals._means._ARMAMean`.
         """
         endog, ar_lags = self.endog, self._ar_lags
         if self._ma_lags:
@@ -1095,11 +1095,11 @@ class _MeanFunctionModel[R](_UnivariateModel[R]):
         endog: The series.
         order: Autoregressive order.
         engine: Training backend; defaults to
-            :class:`~cultivars.engine._internals._engines.NumpyMLPEngine`.
+            :class:`~cultivars_engine._internals._engines.NumpyMLPEngine`.
 
     Raises:
         SpecificationError: If ``engine`` does not satisfy
-            :class:`~cultivars.engine._internals._engines.MeanFunctionEngine`,
+            :class:`~cultivars_engine._internals._engines.MeanFunctionEngine`,
             or the order is invalid.
     """
 
@@ -1155,7 +1155,7 @@ class _NeuralAutoRegressionModel[R](_MeanFunctionModel[R]):
         ``n_params`` counts the learner's parameters plus that variance.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._NeuralAutoRegressionFit`.
+            The packed :class:`~cultivars_engine._internals._fits._NeuralAutoRegressionFit`.
         """
         y, order, engine = self.endog, self._order, self._engine
         target = y[order:]
@@ -1236,7 +1236,7 @@ class _NeuralThresholdModel[R](_MeanFunctionModel[R]):
         would retrain the network at every candidate split.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._NeuralThresholdFit`.
+            The packed :class:`~cultivars_engine._internals._fits._NeuralThresholdFit`.
 
         Raises:
             NumericalError: If the split leaves a regime with too few observations.
@@ -1508,7 +1508,7 @@ class _MarkovSwitchingModel[R](_UnivariateModel[R]):
         """Run EM to convergence or ``max_iter`` from one set of starting values.
 
         The E-step assembles the current draw into a
-        :class:`~cultivars.engine._internals._substrates._MarkovSwitchingStateSpace`
+        :class:`~cultivars_engine._internals._substrates._MarkovSwitchingStateSpace`
         and asks it to filter and smooth; the M-step updates the transition
         matrix, the coefficients, and the variances in that order, and the
         conditional means are recomputed between the coefficient and variance
@@ -1531,7 +1531,7 @@ class _MarkovSwitchingModel[R](_UnivariateModel[R]):
             tol: Convergence tolerance on the log-likelihood increment.
 
         Returns:
-            The :class:`~cultivars.engine._internals._states._ExpectationMaximizationState` reached.
+            The :class:`~cultivars_engine._internals._states._ExpectationMaximizationState` reached.
 
         Raises:
             NumericalError: If the log-likelihood becomes non-finite.
@@ -1604,7 +1604,7 @@ class _MarkovSwitchingModel[R](_UnivariateModel[R]):
 
         Returns:
             The packed
-            :class:`~cultivars.engine._internals._fits._MarkovSwitchingFit`,
+            :class:`~cultivars_engine._internals._fits._MarkovSwitchingFit`,
             regimes ordered by intercept.
 
         Raises:
@@ -1786,7 +1786,7 @@ class _ThresholdModel[R](_UnivariateModel[R]):
         would not be identified.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._ThresholdFit`.
+            The packed :class:`~cultivars_engine._internals._fits._ThresholdFit`.
 
         Raises:
             NumericalError: If no admissible split exists.
@@ -2154,7 +2154,7 @@ class _VectorAutoRegressionModel[R](_MultivariateModel[R]):
         """Width of the leading deterministic block.
 
         Split out from
-        :func:`~cultivars.engine._core._matrices._n_deterministic` because a
+        :func:`~cultivars_engine._core._matrices._n_deterministic` because a
         fixed-effects panel replaces the trend specification with one indicator
         per unit, and every offset downstream is expressed against this number
         rather than against the trend string.
@@ -2250,7 +2250,7 @@ class _VectorAutoRegressionModel[R](_MultivariateModel[R]):
             design: The ``(nobs, width)`` regressor matrix.
 
         Returns:
-            A :class:`~cultivars.engine._internals._moments._VectorMoments` record.
+            A :class:`~cultivars_engine._internals._moments._VectorMoments` record.
 
         Raises:
             DimensionError: If the design is not overidentified.
@@ -2375,7 +2375,7 @@ class _VectorAutoRegressionModel[R](_MultivariateModel[R]):
 
         Returns:
             A
-            :class:`~cultivars.engine._internals._selections._LagOrderSelection`
+            :class:`~cultivars_engine._internals._selections._LagOrderSelection`
             holding all four criteria.
 
         Raises:
@@ -2948,7 +2948,7 @@ class _VectorErrorCorrectionModel[R](_VectorAutoRegressionModel[R]):
 
         Returns:
             A
-            :class:`~cultivars.engine._internals._moments._CointegrationMoments`
+            :class:`~cultivars_engine._internals._moments._CointegrationMoments`
             record, independent of the rank.
 
         Raises:
@@ -3041,7 +3041,7 @@ class _VectorErrorCorrectionModel[R](_VectorAutoRegressionModel[R]):
             seed: Fixed so a p-value is reproducible.
 
         Returns:
-            A :class:`~cultivars.engine._internals._tests._JohansenRankTest`.
+            A :class:`~cultivars_engine._internals._tests._JohansenRankTest`.
         """
         moments = self._cointegration_moments()
         k, effective = self.k_endog, moments.nobs
@@ -3082,7 +3082,7 @@ class _VectorErrorCorrectionModel[R](_VectorAutoRegressionModel[R]):
         """Estimate the system at the specified rank.
 
         Returns:
-            A :class:`~cultivars.engine._internals._fits._VectorErrorCorrectionFit`.
+            A :class:`~cultivars_engine._internals._fits._VectorErrorCorrectionFit`.
 
         Raises:
             DimensionError: If the short-run design is not overidentified.
@@ -3473,7 +3473,7 @@ class _ThresholdVectorAutoRegressionModel[R](_ObservedRegimeVectorModel[R]):
         """Fit both regimes and the split by exhaustive grid search.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorThresholdFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorThresholdFit`.
 
         Raises:
             NumericalError: If no admissible split exists.
@@ -3542,7 +3542,7 @@ class _SmoothTransitionVectorAutoRegressionModel[R](_ObservedRegimeVectorModel[R
     Conditional on the transition speed and location the model is linear, so
     the regime coefficients are concentrated out by one multivariate solve and
     only ``(gamma, c)`` is searched, on the log-determinant criterion of
-    :class:`~cultivars.engine._internals._objectives._VectorSmoothTransitionObjective`.
+    :class:`~cultivars_engine._internals._objectives._VectorSmoothTransitionObjective`.
 
     Args:
         endog: The observed panel.
@@ -3632,7 +3632,7 @@ class _SmoothTransitionVectorAutoRegressionModel[R](_ObservedRegimeVectorModel[R
         """Fit the transition by concentrated maximum likelihood.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorSmoothTransitionFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorSmoothTransitionFit`.
 
         Raises:
             NumericalError: If the transition variable has zero variance or
@@ -3911,7 +3911,7 @@ class _FunctionalCoefficientVectorAutoRegressionModel[R](_ObservedRegimeVectorMo
         isolated state excursion would otherwise do at any honest bandwidth.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorFunctionalFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorFunctionalFit`.
 
         Raises:
             SpecificationError: If the grid or trim is malformed, or a
@@ -4112,7 +4112,7 @@ class _QuantileVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
 
         Returns:
             The packed
-            :class:`~cultivars.engine._internals._fits._VectorQuantileFit`,
+            :class:`~cultivars_engine._internals._fits._VectorQuantileFit`,
             quantiles ascending.
 
         Raises:
@@ -4314,7 +4314,7 @@ class _GibbsBayesianVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorGibbsFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorGibbsFit`.
 
         Raises:
             SpecificationError: If the draw bookkeeping is inconsistent or
@@ -4646,7 +4646,7 @@ class _SparseVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
                 that zeroes everything.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorSparseFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorSparseFit`.
 
         Raises:
             SpecificationError: If the penalty name, level, or path
@@ -4765,7 +4765,7 @@ class _SparseVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
             seed: Seed or generator for the fold shuffle.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorGraphicalFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorGraphicalFit`.
 
         Raises:
             SpecificationError: If a stage's specification is malformed.
@@ -5481,7 +5481,7 @@ class _TimeVaryingVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._TimeVaryingFit`.
+            The packed :class:`~cultivars_engine._internals._fits._TimeVaryingFit`.
 
         Raises:
             SpecificationError: If the draw bookkeeping is inconsistent.
@@ -5872,7 +5872,7 @@ class _BayesianVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
             seed: Seed or generator, for reproducibility.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorConjugateFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorConjugateFit`.
 
         Raises:
             SpecificationError: If the prior is unusable or the draw count
@@ -5941,7 +5941,7 @@ class _BayesianVectorAutoRegressionModel[R](_VectorAutoRegressionModel[R]):
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorHierarchicalFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorHierarchicalFit`.
 
         Raises:
             SpecificationError: If the method is unknown or the counts are
@@ -6172,7 +6172,7 @@ class _StudentBayesianVectorAutoRegressionModel[R](_BayesianVectorAutoRegression
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorStudentFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorStudentFit`.
 
         Raises:
             SpecificationError: If the draw bookkeeping is inconsistent, the
@@ -6328,7 +6328,7 @@ class _VolatilityBayesianVectorAutoRegressionModel[R](_VectorAutoRegressionModel
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VectorVolatilityFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VectorVolatilityFit`.
 
         Raises:
             SpecificationError: If the draw bookkeeping is inconsistent or
@@ -7224,7 +7224,7 @@ class _PerturbationModel[R](ABC):
 
     Args:
         specification: The model, see
-            :class:`~cultivars.engine._internals._specifications._PerturbationModelSpecification`.
+            :class:`~cultivars_engine._internals._specifications._PerturbationModelSpecification`.
         data: The ``(nobs, p)`` observables, ``numpy.nan`` rows missing.
         order: Perturbation order, ``1`` or ``2``.
 
@@ -7299,7 +7299,7 @@ class _PerturbationModel[R](ABC):
                 space, ``(n_params,)``.
 
         Returns:
-            The :class:`~cultivars.engine._internals._solutions._PerturbationSolution`.
+            The :class:`~cultivars_engine._internals._solutions._PerturbationSolution`.
         """
         return self._solve(np.asarray(theta, dtype=np.float64))
 
@@ -7716,7 +7716,7 @@ class _VolatilityIdentificationModel[R](_IdentificationModel[R]):
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._VolatilityStructuralFit`.
+            The packed :class:`~cultivars_engine._internals._fits._VolatilityStructuralFit`.
 
         Raises:
             SpecificationError: If the draw bookkeeping is inconsistent.
@@ -8045,7 +8045,7 @@ class _FactorVolatilityModel[R](ABC):
             seed: Seed or generator.
 
         Returns:
-            The packed :class:`~cultivars.engine._internals._fits._FactorVolatilityFit`.
+            The packed :class:`~cultivars_engine._internals._fits._FactorVolatilityFit`.
 
         Raises:
             SpecificationError: If the draw bookkeeping is inconsistent.

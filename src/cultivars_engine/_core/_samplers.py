@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_core/_samplers.py
+# filepath: /src/cultivars_engine/_core/_samplers.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -23,11 +23,11 @@
 """Sampling primitives: single conditional draws with no recursion over data.
 
 The membership test for this module is the same one that keeps the Hamilton
-filter out of :mod:`cultivars._core`: a primitive may draw from a
+filter out of :mod:`cultivars_engine._core`: a primitive may draw from a
 distribution or vectorize arithmetic over a sample, but the moment a
 function walks the time axis -- a filter pass, a smoother pass -- it is an
 engine and belongs in the internals layer. The stochastic-volatility *path*
-draw therefore lives in :mod:`cultivars._internals._samplers`, composing
+draw therefore lives in :mod:`cultivars_engine._internals._samplers`, composing
 these primitives with the state-space engine; what lives here is everything
 it needs that has no memory: the Kim-Shephard-Chib mixture constants and
 indicator draw, and the conjugate covariance draws.

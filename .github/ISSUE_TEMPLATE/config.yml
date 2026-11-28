@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: cultivars Documentation
-    url: https://nikhilxsunder.github.io/cultivars-engine/
-    about: Check the documentation for answers to common questions
-  - name: GitHub Discussions
-    url: https://github.com/nikhilxsunder/cultivars-engine/discussions
-    about: Please ask and answer questions here
+  - name: A problem with a model, result or test
+    url: https://github.com/nikhilxsunder/cultivars/issues/new/choose
+    about: Wrong numbers, errors or confusing behavior from a public cultivars class belong in the cultivars tracker
+  - name: cultivars documentation
+    url: https://nikhilxsunder.github.io/cultivars/
+    about: The models built on the engine are documented on the cultivars site
   - name: Security vulnerabilities
     url: https://github.com/nikhilxsunder/cultivars-engine/blob/main/SECURITY.md
     about: Please report security vulnerabilities as described in our security policy

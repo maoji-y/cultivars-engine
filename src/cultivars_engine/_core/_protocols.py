@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_core/_protocols.py
+# filepath: /src/cultivars_engine/_core/_protocols.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -29,7 +29,7 @@ rather than nominal: a user-defined result that happens to expose ``llf``,
 subclassing anything from this package.
 
 The nominal counterparts -- the base classes that concrete results actually
-inherit -- live in :mod:`cultivars._internals._models` and implement these
+inherit -- live in :mod:`cultivars_engine._internals._models` and implement these
 protocols.
 """
 

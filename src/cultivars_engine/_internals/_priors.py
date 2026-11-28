@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_priors.py
+# filepath: /src/cultivars_engine/_internals/_priors.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -59,7 +59,7 @@ module also re-exports five classes from here under public names:
 :class:`~cultivars.bayes.priors.NoPrior`,
 :class:`~cultivars.bayes.priors.VolatilityPrior`, and
 :class:`~cultivars.bayes.priors.RandomWalkVolatilityPrior`. The context is
-built by the vector-model base in :mod:`~cultivars.engine._internals._models`,
+built by the vector-model base in :mod:`~cultivars_engine._internals._models`,
 and the samplers that read the moments and drive the adaptive hooks are there
 too.
 
@@ -126,8 +126,8 @@ class _PriorContext:
         k_endog: Number of modelled variables.
         order: Autoregressive order.
         scales: Per-variable residual scale, from
-            :func:`~cultivars.engine._core._estimators._minnesota_scales` in
-            :mod:`~cultivars.engine._core`.
+            :func:`~cultivars_engine._core._estimators._minnesota_scales` in
+            :mod:`~cultivars_engine._core`.
         presample_mean: Mean of the first ``order`` observations, which the
             sum-of-coefficients restriction is centred on.
         k_exog: Exogenous regressors carried after the lag block.

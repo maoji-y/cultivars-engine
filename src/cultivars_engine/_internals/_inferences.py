@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_inferences.py
+# filepath: /src/cultivars_engine/_internals/_inferences.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -25,7 +25,7 @@ One protocol, :class:`_CoefficientInference`. A multivariate result reports
 standard errors, intervals, and Wald tests without knowing whether the
 numbers behind them come from a sampling distribution or from a posterior.
 It holds an object that satisfies this protocol and asks. The two
-implementations are in :mod:`~cultivars.engine._internals._covariances`.
+implementations are in :mod:`~cultivars_engine._internals._covariances`.
 """
 
 from __future__ import annotations
@@ -49,9 +49,9 @@ class _CoefficientInference(Protocol):
 
     Two objects satisfy this and they answer the same questions from different
     theories:
-    :class:`~cultivars.engine._internals._covariances._CoefficientCovariance`
+    :class:`~cultivars_engine._internals._covariances._CoefficientCovariance`
     from a sampling distribution,
-    :class:`~cultivars.engine._internals._covariances._PosteriorCovariance`
+    :class:`~cultivars_engine._internals._covariances._PosteriorCovariance`
     from a posterior. Naming the interface rather than the union is what keeps
     the mixin from having to know which it has -- and ``_IS_POSTERIOR`` is here
     precisely so the one place that *must* know, the coefficient table's

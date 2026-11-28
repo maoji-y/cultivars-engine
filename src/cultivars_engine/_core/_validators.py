@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_core/_validators.py
+# filepath: /src/cultivars_engine/_core/_validators.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -1397,10 +1397,10 @@ def _validate_predictive(
             no ``forecast_paths``.
 
     Example:
-        >>> _validate_predictive([object()], minimum=1)
+        >>> _validate_predictive([object()], minimum=1)  # doctest: +ELLIPSIS
         Traceback (most recent call last):
         ...
-        cultivars.exceptions.SpecificationError: object exposes no forecast_paths(); ...
+        cultivars_engine.exceptions.SpecificationError: object exposes no forecast_paths(); ...
     """
     if len(results) < minimum:
         raise SpecificationError(f"{purpose} needs at least {minimum} models; got {len(results)}.")
@@ -1435,10 +1435,10 @@ def _validate_names(
     Example:
         >>> _validate_names(None, ["a", "b"])
         ('a', 'b')
-        >>> _validate_names(["x", "x"], ["a", "b"])
+        >>> _validate_names(["x", "x"], ["a", "b"])  # doctest: +ELLIPSIS
         Traceback (most recent call last):
         ...
-        cultivars.exceptions.SpecificationError: models names must be distinct; got ('x', 'x').
+        cultivars_engine.exceptions.SpecificationError: models names must be distinct; ...
     """
     labels = tuple(fallback) if names is None else tuple(str(name) for name in names)
     if len(labels) != len(fallback):

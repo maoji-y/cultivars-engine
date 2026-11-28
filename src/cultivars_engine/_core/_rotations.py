@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_rotations.py
+# filepath: /src/cultivars_engine/_core/_rotations.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -81,7 +81,7 @@ def _accepted_rotations(
         psi: ``(n_horizons, k, k)`` moving-average matrices at the restricted
             leads only.
         compiled: Per-column ``(variable index, +-1.0)`` requirements, from
-            :func:`~cultivars._core._validate_sign_patterns`.
+            :func:`~cultivars_engine._core._validators._validate_sign_patterns`.
         draws: Accepted rotations to collect.
         budget: Rotations to attempt before giving up.
         rng: The generator behind the draws.

@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_core/_converters.py
+# filepath: /src/cultivars_engine/_core/_converters.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -28,7 +28,7 @@ extras rather than runtime dependencies, and nothing here is imported until a
 user actually asks for a frame.
 
 That import is deferred rather than guarded at module scope for two reasons: it
-keeps ``import cultivars`` free of a pandas import even when pandas happens to
+keeps ``import cultivars_engine`` free of a pandas import even when pandas happens to
 be installed, and it lets the error message name the extra to install rather
 than surfacing a bare :exc:`ModuleNotFoundError` from three frames down.
 """

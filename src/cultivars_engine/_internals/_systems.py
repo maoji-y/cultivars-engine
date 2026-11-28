@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_systems.py
+# filepath: /src/cultivars_engine/_internals/_systems.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -24,7 +24,7 @@
 
 Assembles one parametric family, Harvey's structural time-series
 components, into the system matrices of the linear-Gaussian substrate. It
-sits one layer above :mod:`~cultivars.engine._internals._substrates`, which
+sits one layer above :mod:`~cultivars_engine._internals._substrates`, which
 stays a leaf: the substrate knows how to filter and smooth any linear-Gaussian
 system, and this module knows how to construct the particular system a
 structural model needs. The parameter record it reads is the single meeting
@@ -104,7 +104,7 @@ def _structural_matrices(
     Example:
         A local linear trend with a quarterly seasonal has five states:
 
-        >>> from cultivars.engine._internals._parameters import _StructuralParameters
+        >>> from cultivars_engine._internals._parameters import _StructuralParameters
         >>> params = _StructuralParameters(
         ...     sigma2_irregular=1.0,
         ...     sigma2_level=0.1,

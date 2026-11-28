@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/exceptions.py
+# filepath: /src/cultivars_engine/exceptions.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -57,7 +57,7 @@ compose their own messages in one shape -- what was expected, what was
 got -- and a central formatter would only hide which check fired.
 The validators that raise most of them are in ``_core``
 (``validate_endog_matrix``, ``validate_order``, ``validate_choice``,
-``validate_transition`` and their kin), and :mod:`~cultivars.typing`
+``validate_transition`` and their kin), and :mod:`~cultivars_engine.typing`
 holds the closed lists a :class:`SpecificationError` quotes.
 
 Example:
@@ -145,7 +145,7 @@ class DimensionError(CultivarsError, ValueError):
         >>> VAR(np.zeros((50, 2, 2)), order=1)  # doctest: +ELLIPSIS
         Traceback (most recent call last):
             ...
-        cultivars.exceptions.DimensionError: endog must be two-dimensional (nobs, k); got a ...
+        cultivars_engine.exceptions.DimensionError: endog must be two-dimensional (nobs, k); ...
         >>> try:
         ...     VAR(np.zeros((50, 2, 2)), order=1)
         ... except ValueError as error:
@@ -164,14 +164,14 @@ class SpecificationError(CultivarsError, ValueError):
     one. The most common exception in the package, and the one a
     misspelled keyword lands on. Also a ``ValueError``. The closed lists
     a message quotes are the ``Literal`` aliases in
-    :mod:`~cultivars.typing`, and the check that fires is usually
+    :mod:`~cultivars_engine.typing`, and the check that fires is usually
     ``validate_choice``, ``validate_order`` or ``validate_transition``
     in ``_core``.
 
     See Also:
         * :class:`DimensionError` -- when the choice is fine and the
           shape is not.
-        * :mod:`~cultivars.typing` -- the permitted values quoted in the
+        * :mod:`~cultivars_engine.typing` -- the permitted values quoted in the
           messages.
 
     Example:
@@ -180,11 +180,11 @@ class SpecificationError(CultivarsError, ValueError):
         >>> ARIMA(np.arange(50.0), order=(1, 0, 0), trend="quadratic")  # doctest: +ELLIPSIS
         Traceback (most recent call last):
             ...
-        cultivars.exceptions.SpecificationError: trend must be one of ('n', 'c', 'ct'); got ...
+        cultivars_engine.exceptions.SpecificationError: trend must be one of ('n', 'c', 'ct'); ...
         >>> ARIMA(np.arange(50.0), order=(-1, 0, 0))  # doctest: +ELLIPSIS
         Traceback (most recent call last):
             ...
-        cultivars.exceptions.SpecificationError: ...
+        cultivars_engine.exceptions.SpecificationError: ...
     """
 
 
@@ -211,7 +211,7 @@ class NumericalError(CultivarsError, RuntimeError):
         >>> LinearGaussianSSM.stationary_covariance([[1.0]], [[1.0]], [[1.0]])  # doctest: +ELLIPSIS
         Traceback (most recent call last):
             ...
-        cultivars.exceptions.NumericalError: stationary_covariance requires a stable transition ...
+        cultivars_engine.exceptions.NumericalError: stationary_covariance requires a stable ...
         >>> try:
         ...     LinearGaussianSSM.stationary_covariance([[1.0]], [[1.0]], [[1.0]])
         ... except ValueError:

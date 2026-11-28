@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_results.py
+# filepath: /src/cultivars_engine/_internals/_results.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -47,10 +47,10 @@ carrying the likelihood summary. :class:`_MeanResult`,
 closed linear system so that the propagation tools can read it.
 
 The raw output of an estimator, before it becomes a result, is in
-:mod:`~cultivars.engine._internals._fits`; the behavior that result records
+:mod:`~cultivars_engine._internals._fits`; the behavior that result records
 share across groups (summaries, series, comparison, inference, convergence) is
-in :mod:`~cultivars.engine._internals._mixins`; the posterior records of the
-samplers are in :mod:`~cultivars.engine._internals._posteriors`.
+in :mod:`~cultivars_engine._internals._mixins`; the posterior records of the
+samplers are in :mod:`~cultivars_engine._internals._posteriors`.
 """
 
 from __future__ import annotations
@@ -197,7 +197,7 @@ class _SmootherResult:
     Deliberately empty of fields: smoothed states and smoothed regime
     probabilities share no data, only the fact that both condition on the
     full sample. This exists to bound the :math:`S` parameter of
-    :class:`~cultivars.engine._internals._substrates._StateSpace`, not to factor out shared state.
+    :class:`~cultivars_engine._internals._substrates._StateSpace`, not to factor out shared state.
     """
 
 
@@ -227,7 +227,7 @@ class _KalmanFilterResult(_FilterResult):
     r"""Output of a linear-Gaussian forward filtering pass.
 
     For the model of
-    :class:`~cultivars.engine._internals._substrates._LinearGaussianStateSpace`
+    :class:`~cultivars_engine._internals._substrates._LinearGaussianStateSpace`
     the pass carries two conditional laws of the state through the sample, each
     Gaussian and so summarized by a mean and a covariance:
 
@@ -1641,7 +1641,7 @@ class _RegimeSystemResult:
     """One regime of a fitted regime model, dressed as a closed linear system.
 
     The interchange view of the regime families, on the pattern
-    :class:`~cultivars.engine._internals._levels._ConditionalLevels` set for
+    :class:`~cultivars_engine._internals._levels._ConditionalLevels` set for
     the global model: a public result produces it, the identification layer
     consumes it, and users receive it without ever constructing it. Conditional
     on its regime the model is a linear VAR, and this view exposes exactly the

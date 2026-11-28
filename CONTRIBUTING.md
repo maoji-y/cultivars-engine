@@ -103,8 +103,16 @@ Any suppressed warning (`# noqa`, `# type: ignore`) carries the specific code an
 This is stated plainly because it determines what a reviewer will ask of you.
 
 - `tests/` is empty. `uv run pytest` collects nothing.
-- The engine carries 573 doctest prompts across 31 files. In 9 of those files the examples import from `cultivars`, so the full doctest suite cannot run from this repository alone.
-- In practice the engine is tested through cultivars: cultivars' docstring examples exercise the engine on every public path.
+- The engine carries 563 docstring examples across 31 files. In 3 of those files (`exceptions.py`, `summary.py` and `_internals/_posteriors.py`) some examples import from `cultivars`, so those three run only with cultivars installed. The other 28 run from this repository alone, and CI runs them:
+
+  ```bash
+  uv run pytest --doctest-modules src/cultivars_engine \
+    --ignore=src/cultivars_engine/exceptions.py \
+    --ignore=src/cultivars_engine/summary.py \
+    --ignore=src/cultivars_engine/_internals/_posteriors.py
+  ```
+
+- The public paths are tested through cultivars: cultivars' docstring examples exercise the engine on every public path.
 
 Building the engine's own test tree is scheduled work; see [ROADMAP.md](ROADMAP.md). Until it exists, the check below is required for any change to behavior.
 
@@ -179,12 +187,12 @@ A change that touches no name cultivars uses, and does not alter numerical outpu
 
 ## Continuous Integration
 
-The workflows under `.github/workflows` were copied from cultivars when the repository was split and are being repointed. Several still reference cultivars' paths and artifact names, and `docs.yml` is empty. Until that work lands, a red or missing check on a pull request is not by itself a statement about your change, and the local commands under [Static Analysis](#static-analysis) and [Testing](#testing) are the gate a reviewer applies.
+The workflows under `.github/workflows` are repointed to this package. `test.yml` runs the docstring examples above on Python 3.12 to 3.14. `analyze.yml` runs `ruff`, `mypy`, `bandit` and `pip-audit` as advisory steps that do not fail the job, so the local commands under [Static Analysis](#static-analysis) remain the gate a reviewer applies. `codeql.yml`, `dependency-review.yml` and `scorecards.yml` are the security checks described in [SECURITY.md](SECURITY.md). `docs.yml` is an empty file until the reference site exists.
 
 ## Documentation
 
 - The engine reference will be generated from the docstrings, so the docstring is the documentation. Write it for a reader who has the mathematics but not the codebase.
-- Refer to engine modules by their real path, `cultivars_engine._core._validators`, in prose and in Sphinx roles. Paths of the form `cultivars.engine._internals...` predate the split; correct them when you touch a docstring that has one.
+- Refer to engine modules by their real path, `cultivars_engine._core._validators`, in prose and in Sphinx roles. Paths of the form `cultivars.engine._internals...` predate the split and have been removed; do not reintroduce them.
 - Markdown files use ordered heading levels, descriptive link text, and fenced code blocks with a language. `prettier` formats them on commit.
 - See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what applies to rendered output and error messages.
 

@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_substrates.py
+# filepath: /src/cultivars_engine/_internals/_substrates.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -22,7 +22,7 @@
 
 """State-space substrates: the linear-Gaussian and nonlinear engines.
 
-Split out of :mod:`~cultivars.engine._internals._models` so that objectives,
+Split out of :mod:`~cultivars_engine._internals._models` so that objectives,
 samplers, and models can all import the substrates without a cycle.
 """
 
@@ -514,7 +514,7 @@ class _LinearGaussianStateSpace(_StateSpace[_KalmanFilterResult, _DurbinKoopmanS
 
         Returns:
             The
-            :class:`~cultivars.engine._internals._results._KalmanFilterResult`
+            :class:`~cultivars_engine._internals._results._KalmanFilterResult`
             carrying predicted and filtered states with their covariances and
             the per-period likelihood.
         """
@@ -769,7 +769,7 @@ class _LinearGaussianStateSpace(_StateSpace[_KalmanFilterResult, _DurbinKoopmanS
         Args:
             coefficients: ``(p, k, k)`` autoregressive matrices of the latent system.
             sigma_u: ``(k, k)`` innovation covariance of the latent system.
-            kinds: One :data:`~cultivars.engine._core._types.Frequency` per variable.
+            kinds: One :data:`~cultivars_engine._core._types.Frequency` per variable.
             period: Sub-periods per low-frequency period.
             weights: Optional per-variable flow weights; ``None`` entries take the
                 default from :func:`aggregation_weights`.
@@ -1134,7 +1134,7 @@ class _MarkovSwitchingStateSpace(_StateSpace[_HamiltonFilterResult, _KimSmoother
 
         Returns:
             A
-            :class:`~cultivars.engine._internals._results._HamiltonFilterResult`
+            :class:`~cultivars_engine._internals._results._HamiltonFilterResult`
             whose probability arrays have ``len(y) - order`` rows.
 
         Raises:
@@ -1662,7 +1662,7 @@ class _NonlinearStateSpace:
 
         Returns:
             The
-            :class:`~cultivars.engine._internals._results._RtsSmootherResult`
+            :class:`~cultivars_engine._internals._results._RtsSmootherResult`
             with ``method="extended"``.
 
         Raises:
@@ -1703,7 +1703,7 @@ class _NonlinearStateSpace:
 
         Returns:
             The
-            :class:`~cultivars.engine._internals._results._RtsSmootherResult`
+            :class:`~cultivars_engine._internals._results._RtsSmootherResult`
             with ``method="unscented"``.
 
         Raises:
@@ -1864,7 +1864,7 @@ class _NonlinearStateSpace:
             seed: Seed or generator.
 
         Returns:
-            The :class:`~cultivars.engine._internals._results._ParticleFilterResult`.
+            The :class:`~cultivars_engine._internals._results._ParticleFilterResult`.
 
         Raises:
             SpecificationError: If the method or bookkeeping is malformed.
@@ -1981,7 +1981,7 @@ class _NonlinearStateSpace:
             seed: Seed or generator.
 
         Returns:
-            The :class:`~cultivars.engine._internals._results._ParticleSmootherResult`.
+            The :class:`~cultivars_engine._internals._results._ParticleSmootherResult`.
 
         Raises:
             SpecificationError: If the model carries a transition sampler
@@ -2306,7 +2306,7 @@ class _RegimeSwitchingLinearStateSpace(_StateSpace[_KimFilterResult, _KimSmoothe
 
         Returns:
             The
-            :class:`~cultivars.engine._internals._results._KimFilterResult`;
+            :class:`~cultivars_engine._internals._results._KimFilterResult`;
             its log-likelihood is the collapse approximation.
 
         Raises:
@@ -2426,7 +2426,7 @@ class _RegimeSwitchingLinearStateSpace(_StateSpace[_KimFilterResult, _KimSmoothe
             y: Data, ``(n, p)``; ``numpy.nan`` rows are missing.
 
         Returns:
-            The :class:`~cultivars.engine._internals._results._KimSmootherResult` over regimes.
+            The :class:`~cultivars_engine._internals._results._KimSmootherResult` over regimes.
         """
         forward = self.filter(y)
         record = _HamiltonFilterResult(

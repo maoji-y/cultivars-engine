@@ -21,6 +21,8 @@ A clear description of what you expected to happen.
 **Environment:**
 
 - cultivars-engine version:
+- cultivars version (if installed):
+- numpy and scipy versions:
 - Python version:
 - OS:
 

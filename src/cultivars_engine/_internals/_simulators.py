@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_simulators.py
+# filepath: /src/cultivars_engine/_internals/_simulators.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -136,7 +136,7 @@ def _simulate_perturbation(
 
     Example:
         >>> import numpy as np
-        >>> from cultivars.engine._internals._solutions import _PerturbationSolution
+        >>> from cultivars_engine._internals._solutions import _PerturbationSolution
         >>> sol = _PerturbationSolution(
         ...     h_x=np.array([[0.5]]), g_x=np.array([[2.0]]), eta=np.array([[1.0]]),
         ...     h_xx=np.zeros((1, 1)), g_xx=np.zeros((1, 1)), h_ss=np.zeros(1),
@@ -231,7 +231,7 @@ def _simulate_vector_autoregression(
         presample: ``(order, k)`` initial values, oldest first; ignored
             when the order is zero.
         start: Time index of the first simulated row, in the convention of
-            :func:`~cultivars.engine._core._matrices._deterministic_columns`, so that a
+            :func:`~cultivars_engine._core._matrices._deterministic_columns`, so that a
             replication of the effective sample carries the trend values
             the sample had.
 

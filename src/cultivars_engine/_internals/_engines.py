@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_engines.py
+# filepath: /src/cultivars_engine/_internals/_engines.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -24,7 +24,7 @@
 The neural mean-function models split training from prediction. An engine
 owns training: given a design matrix of lagged values and a target it fits
 a learner and returns a predictor, which the model then treats as given
-(:mod:`~cultivars.engine._internals._predictors`). :class:`MeanFunctionEngine`
+(:mod:`~cultivars_engine._internals._predictors`). :class:`MeanFunctionEngine`
 is the contract, one method wide, so that a learner from another library can be
 adapted to it. :class:`NumpyMLPEngine` is the reference implementation, a
 single-hidden-layer perceptron trained by L-BFGS with an analytic gradient and
@@ -80,7 +80,7 @@ class MeanFunctionEngine(Protocol):
         Returns:
             A fitted predictor. The models that call this do not check the
             return against the
-            :class:`~cultivars.engine._internals._predictors.MeanPredictor`
+            :class:`~cultivars_engine._internals._predictors.MeanPredictor`
             protocol.
         """
         ...
@@ -169,7 +169,7 @@ class NumpyMLPEngine:
             target: Response of shape ``(n,)``.
 
         Returns:
-            The fitted :class:`~cultivars.engine._internals._predictors._FittedMLP`.
+            The fitted :class:`~cultivars_engine._internals._predictors._FittedMLP`.
 
         Raises:
             DimensionError: If the shapes are not conformable.

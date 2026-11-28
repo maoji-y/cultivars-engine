@@ -4,7 +4,7 @@ cultivars-engine has no model roadmap of its own. It exists to serve [cultivars]
 
 Issue-level tracking lives in the [v1.0.0b1 milestone](https://github.com/nikhilxsunder/cultivars-engine/milestone/1), which mirrors the milestone of the same name in cultivars.
 
-Last updated: 2026-11-26
+Last updated: 2026-11-28
 
 ## Status
 
@@ -40,16 +40,17 @@ The split moved the code. The beta is where the repository around it catches up.
 - Unit tests on the `_internals` machinery that can be stated without a public model: the Kalman filter and smoothers against closed-form cases, the Hamilton filter and Kim smoother, the samplers against known moments.
 - Reference comparisons stay in cultivars, where the public models are.
 
-**Doctests that run here.** 9 of the 31 files with examples import from `cultivars`. Those examples are rewritten against the engine, or moved to the public class in cultivars that they actually demonstrate, so that `pytest --doctest-modules src/cultivars_engine` passes in this repository.
+**Doctests that run here.** 3 of the 31 files with examples still import from `cultivars`: `exceptions.py`, `summary.py` and `_internals/_posteriors.py`. Those examples are rewritten against the engine, or moved to the public class in cultivars that they actually demonstrate, so that `pytest --doctest-modules src/cultivars_engine` passes in this repository with nothing left out. Until then CI runs the other 28 files.
 
-**Reference sweep.** What the split left behind:
+**Reference sweep.** The file headers, the `cultivars.engine` paths in docstrings, the package docstring and the package metadata were corrected on 2026-11-28. What is left needs a decision, not a search:
 
-- 173 mentions of `cultivars.engine._core` and `cultivars.engine._internals` in 26 files.
-- `# filepath: /src/cultivars/...` header comments in all 59 source files.
-- The package docstring of `cultivars_engine/__init__.py`, which is still cultivars' own.
-- `description` in `pyproject.toml` and the empty `__description__` and `__summary__` in `__about__.py`.
+- `_core/_containers.py` names `cultivars.core.stability` twice, once in a docstring and once in the text of a message. No such module exists.
+- `_core/_samplers.py` says the stochastic-volatility path draw lives in `_internals._samplers`. There is no such module; the draw is in `_core/_samplers.py` itself.
+- The import error for a missing `pandas` or `polars` names `cultivars[pandas]`, which is right for a cultivars user and wrong for an engine-only install.
 
-**Continuous integration.** The workflows were copied from cultivars and several do not yet apply to this package: `analyze.yml` lints `src/fedfred/`, `test.yml` and `reports.yml` measure `src/cultivars`, and `prerelease.yml` and `release.yml` look for `cultivars-*` artifacts. Each is repointed or removed, and the set that remains gates pull requests: `ruff`, `mypy`, tests on Python 3.12 to 3.14, and doctests.
+**Dependencies.** The unused `fedfred` and `matplotlib` requirements are removed in the development tree. cultivars received `fedfred` only through this package, so the cultivars release that pins the next engine has to obtain it from `cultivars-data` or declare it.
+
+**Continuous integration.** The workflows copied from cultivars are repointed to this package: `test.yml` runs the docstring examples on Python 3.12 to 3.14, and the release workflows look for `cultivars_engine-*` artifacts and no longer carry cultivars' conda and feedstock jobs. Still to do: the steps of `analyze.yml` are advisory and do not fail the job, so `ruff` and `mypy` do not yet gate a pull request; `test.yml` gains the `tests` tree when it exists; and `docs.yml` is an empty file.
 
 **Documentation.** An engine reference built with Sphinx from this repository's docstrings and deployed once per release to `https://nikhilxsunder.github.io/cultivars-engine/<version>/`. The cultivars site already derives its link and its intersphinx inventory URL from the engine version it has installed, so the only requirement on this side is that every released version has a deployment at that path. `docs.yml` is empty today and there is no `docs/` source tree.
 
@@ -82,7 +83,6 @@ The accelerated engines themselves (MLX, CuPy) ship as separate plugin distribut
 Not scheduled. Each needs a decision before it gets a milestone.
 
 - **`ns-sdn` as a second consumer.** `ns-sdn` duplicates several engine primitives and reaches users through `cultivars.experimental`, so reusing the engine's would remove the duplication. It would also mean a second package depends on private names, which the exact pin was designed for one consumer to do. The open question is which names `ns-sdn` may rely on and how its pin tracks cultivars'.
-- **Dependency declarations.** The engine declares `fedfred` and `matplotlib` and imports neither. `cultivars.data` imports `fedfred` and cultivars does not declare it; nothing in either package imports `matplotlib` at runtime. Declaring `fedfred` in cultivars and dropping `matplotlib` from the runtime requirements would make an engine-only install smaller and each package's metadata true to its imports. It changes cultivars' metadata, so it is a paired change.
 - **A documented extension surface.** The protected base classes in `_internals._models` and the interfaces in `_internals._priors`, `_predictors`, `_engines` and `_specifications` are what a third-party model would build on. Promoting any of them to a supported surface would be considered only for a concrete outside consumer.
 
 ## Not planned

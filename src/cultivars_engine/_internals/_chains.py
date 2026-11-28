@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_chains.py
+# filepath: /src/cultivars_engine/_internals/_chains.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -83,12 +83,12 @@ are accepted too easily, with corrections that die out at rate
 Layout. :class:`_ParticleMarginalChain` is the sampler: a frozen record of
 the data, the two callables, and the filter settings, with ``run`` as its
 one entry point and ``_estimate`` as the likelihood kernel. It returns the
-raw draws as a :class:`~cultivars.engine._internals._fits._ParticleChainFit`;
+raw draws as a :class:`~cultivars_engine._internals._fits._ParticleChainFit`;
 the posterior records that summarize them live in
-:mod:`~cultivars.engine._internals._posteriors`. The filter is
+:mod:`~cultivars_engine._internals._posteriors`. The filter is
 :meth:`._NonlinearStateSpace.particle_filter` in
-:mod:`~cultivars.engine._internals._substrates`. The stochastic-volatility and
-perturbation-DSGE engines in :mod:`~cultivars.engine._internals._models` are
+:mod:`~cultivars_engine._internals._substrates`. The stochastic-volatility and
+perturbation-DSGE engines in :mod:`~cultivars_engine._internals._models` are
 the two callers.
 
 References:
@@ -157,10 +157,10 @@ class _ParticleMarginalChain:
         data: The observations, ``(n,)`` or ``(n, p)``, ``numpy.nan`` rows
             missing.
         build: Map from an unconstrained parameter vector to the
-            :class:`~cultivars.engine._internals._substrates._NonlinearStateSpace`
+            :class:`~cultivars_engine._internals._substrates._NonlinearStateSpace`
             it implies. It may raise
-            :class:`~cultivars.exceptions.SpecificationError` or
-            :class:`~cultivars.exceptions.NumericalError` for an inadmissible
+            :class:`~cultivars_engine.exceptions.SpecificationError` or
+            :class:`~cultivars_engine.exceptions.NumericalError` for an inadmissible
             point, which the chain treats as a rejected proposal.
         log_prior: Log prior density *in the unconstrained space*, i.e.
             including the Jacobian of whatever reparameterization
@@ -175,7 +175,7 @@ class _ParticleMarginalChain:
         them back to the model's natural parameters is the caller's job.
 
     See Also:
-        * :class:`~cultivars.engine._internals._fits._ParticleChainFit` -- the
+        * :class:`~cultivars_engine._internals._fits._ParticleChainFit` -- the
           raw draws :meth:`run` returns.
         * :meth:`._NonlinearStateSpace.particle_filter` -- the likelihood
           estimator, and the meaning of ``method`` and ``ess_threshold``.
@@ -186,7 +186,7 @@ class _ParticleMarginalChain:
         normal prior on the unconstrained coordinate:
 
         >>> import numpy as np
-        >>> from cultivars.engine._internals._substrates import _NonlinearStateSpace
+        >>> from cultivars_engine._internals._substrates import _NonlinearStateSpace
         >>> rng = np.random.default_rng(0)
         >>> signal = np.zeros(60)
         >>> for t in range(1, 60):
@@ -234,11 +234,11 @@ class _ParticleMarginalChain:
     """Map from an unconstrained ``(d,)`` parameter vector to the system it implies.
 
     Called once per likelihood estimate, so its cost is paid on every
-    proposal. A :class:`~cultivars.exceptions.SpecificationError`,
-    :class:`~cultivars.exceptions.NumericalError`,
+    proposal. A :class:`~cultivars_engine.exceptions.SpecificationError`,
+    :class:`~cultivars_engine.exceptions.NumericalError`,
     ``numpy.linalg.LinAlgError``, or ``FloatingPointError`` raised here marks
     the point inadmissible and rejects the proposal; any other exception,
-    :class:`~cultivars.exceptions.DimensionError` included, stops the chain.
+    :class:`~cultivars_engine.exceptions.DimensionError` included, stops the chain.
     """
     log_prior: Callable[[npt.NDArray[np.float64]], float]
     """Log prior density in the unconstrained space, Jacobian included.
@@ -288,17 +288,17 @@ class _ParticleMarginalChain:
         following holds:
 
         * the log prior is not finite (``-inf``, ``nan``, or ``+inf``);
-        * ``build`` or the filter raises :class:`~cultivars.exceptions.SpecificationError`,
-          :class:`~cultivars.exceptions.NumericalError`, ``numpy.linalg.LinAlgError``, or
+        * ``build`` or the filter raises :class:`~cultivars_engine.exceptions.SpecificationError`,
+          :class:`~cultivars_engine.exceptions.NumericalError`, ``numpy.linalg.LinAlgError``, or
           ``FloatingPointError``;
         * the estimate itself is not finite.
 
         The filter validates its own arguments with
-        :class:`~cultivars.exceptions.SpecificationError`, so an unrecognized ``method``, an
+        :class:`~cultivars_engine.exceptions.SpecificationError`, so an unrecognized ``method``, an
         ``n_particles`` below 2, an ``ess_threshold`` outside ``(0, 1]``, or
         a partially observed data row falls under the second rule and makes
         every point inadmissible. Exceptions outside that list,
-        :class:`~cultivars.exceptions.DimensionError` among them, propagate.
+        :class:`~cultivars_engine.exceptions.DimensionError` among them, propagate.
 
         Args:
             theta: Point in the unconstrained space, shape ``(d,)``.
@@ -395,7 +395,7 @@ class _ParticleMarginalChain:
 
         Returns:
             The packed
-            :class:`~cultivars.engine._internals._fits._ParticleChainFit`: the
+            :class:`~cultivars_engine._internals._fits._ParticleChainFit`: the
             kept draws with the log-likelihood estimate and log posterior
             carried at each, the acceptance rate over all ``n_draws``
             iterations (burn-in included), and the proposal covariance the

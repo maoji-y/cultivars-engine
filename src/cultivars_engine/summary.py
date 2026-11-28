@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/summary.py
+# filepath: /src/cultivars_engine/summary.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -57,7 +57,7 @@ name them here.
 
 Example:
     >>> import numpy as np
-    >>> from cultivars.summary import InformationCriteria, SummaryTable
+    >>> from cultivars_engine.summary import InformationCriteria, SummaryTable
     >>> from cultivars.univariate.box_jenkins import ARIMA
     >>> res = ARIMA(np.random.default_rng(0).standard_normal(120), order=(1, 0, 0)).fit()
     >>> isinstance(res.summary(), SummaryTable)
@@ -65,7 +65,7 @@ Example:
     >>> isinstance(res.information_criteria, InformationCriteria)
     True
     >>> SummaryTable.__module__, SummaryTable.__qualname__
-    ('cultivars.summary', 'SummaryTable')
+    ('cultivars_engine.summary', 'SummaryTable')
 """
 
 from ._core._containers import _InformationCriteria as InformationCriteria
@@ -74,7 +74,7 @@ from ._core._containers import _SummaryTable as SummaryTable
 __all__ = ["InformationCriteria", "SummaryTable"]
 
 # Bind the records to their public name, so reprs, pickles, annotations and
-# the API reference all say ``cultivars.summary.SummaryTable`` rather than
+# the API reference all say ``cultivars_engine.summary.SummaryTable`` rather than
 # the private ``_core`` spelling. Pickles resolve ``__module__.__qualname__``,
 # so both must name an attribute that exists here.
 for _record, _public in (

@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_specifications.py
+# filepath: /src/cultivars_engine/_internals/_specifications.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -30,10 +30,10 @@ on a class; the engine differentiates, solves, filters, and samples. The
 protocol is structural, so the class inherits from nothing.
 
 The solver that consumes a specification is
-:func:`~cultivars.engine._internals._solvers._solve_perturbation` in
-:mod:`~cultivars.engine._internals._solvers`, the estimation engine is
-:class:`~cultivars.engine._internals._models._PerturbationModel` in
-:mod:`~cultivars.engine._internals._models`, and the public front is
+:func:`~cultivars_engine._internals._solvers._solve_perturbation` in
+:mod:`~cultivars_engine._internals._solvers`, the estimation engine is
+:class:`~cultivars_engine._internals._models._PerturbationModel` in
+:mod:`~cultivars_engine._internals._models`, and the public front is
 :class:`cultivars.multivariate.structural.perturbation.PerturbationDSGE`.
 
 Background: perturbation solution of rational-expectations models, to

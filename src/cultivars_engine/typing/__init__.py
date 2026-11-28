@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/typing/__init__.py
+# filepath: /src/cultivars_engine/typing/__init__.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -30,7 +30,7 @@ alias over a :data:`~typing.Literal`, so a static checker rejects a
 misspelled option at the call site of any parameter annotated with it,
 and the alias is also what the package's own runtime check reads:
 ``validate_choice(value, Trend, "trend")`` unwraps the alias to its
-permitted values and raises :class:`~cultivars.exceptions.SpecificationError`
+permitted values and raises :class:`~cultivars_engine.exceptions.SpecificationError`
 on anything else, so the type and the check cannot drift apart. The
 one exception is :data:`OptimizerOptions`, an alias of the
 ``scipy-stubs`` ``TypedDict`` for :func:`scipy.optimize.minimize`'s
@@ -49,10 +49,11 @@ fractionally integrated GARCH beside :data:`Vol`, unit-varying slopes
 beside :data:`PanelEffects` -- it is deliberately not a value, and the
 alias's docstring says so.
 
-Each name is imported from this package: ``from cultivars.typing import
-Trend``. Nothing here is a class to instantiate or a function to call;
-the aliases are annotations and validator arguments, and their
-docstrings are the reference for what each option means. They are
+Each name is imported from this package: ``from cultivars_engine.typing import
+Trend``, or from ``cultivars.typing``, which re-exports this module.
+Nothing here is a class to instantiate or a function to call; the
+aliases are annotations and validator arguments, and their docstrings
+are the reference for what each option means. They are
 re-exported from ``_core._types``, where the private aliases the
 internals use beside them also live.
 
@@ -74,16 +75,16 @@ Example:
     validates at runtime through the same object:
 
     >>> from typing import get_args
-    >>> from cultivars.engine._core._validators import _validate_choice
+    >>> from cultivars_engine._core._validators import _validate_choice
     >>> trend: Trend = "ct"
     >>> get_args(Trend.__value__)
     ('n', 'c', 'ct')
     >>> _validate_choice(trend, Trend, "trend")
     'ct'
-    >>> _validate_choice("quadratic", Trend, "trend")
+    >>> _validate_choice("quadratic", Trend, "trend")  # doctest: +ELLIPSIS
     Traceback (most recent call last):
         ...
-    cultivars.exceptions.SpecificationError: trend must be one of ('n', 'c', 'ct'); got 'quadratic'.
+    cultivars_engine.exceptions.SpecificationError: trend must be one of ('n', 'c', 'ct'); ...
     >>> get_args(CointegrationTrend.__value__)
     ('none', 'restricted_constant', 'constant', 'restricted_trend', 'trend')
 """

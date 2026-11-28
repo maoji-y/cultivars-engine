@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_solvers.py
+# filepath: /src/cultivars_engine/_internals/_solvers.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -41,7 +41,7 @@ Factorizations. :func:`_spectral_factor` computes the canonical factor of a
 spectral density by Wilson's algorithm, and :func:`_solve_perturbation` solves
 a rational-expectations model to first or second order around its steady
 state. The background to the perturbation method is in the module
-docstring of :mod:`~cultivars.engine._internals._specifications`.
+docstring of :mod:`~cultivars_engine._internals._specifications`.
 """
 
 from __future__ import annotations
@@ -241,7 +241,7 @@ def _posterior_coefficients(
 
     Returns:
         A
-        :class:`~cultivars.engine._internals._covariances._PosteriorCovariance`
+        :class:`~cultivars_engine._internals._covariances._PosteriorCovariance`
         carrying the posterior mean, the per-equation covariance, and the
         effective parameter count. The last is not decoration: shrinkage means
         the model spends fewer parameters than the design has columns, and an
@@ -317,7 +317,7 @@ def _conjugate_posterior(
         df0: Inverse-Wishart prior degrees of freedom, above ``k - 1``.
 
     Returns:
-        The :class:`~cultivars.engine._internals._posteriors._ConjugatePosterior`.
+        The :class:`~cultivars_engine._internals._posteriors._ConjugatePosterior`.
 
     Raises:
         NumericalError: If a posterior scale matrix is not positive definite,
@@ -539,7 +539,7 @@ def _solve_perturbation(
         residual_tolerance: Largest steady-state residual tolerated.
 
     Returns:
-        The :class:`~cultivars.engine._internals._solutions._PerturbationSolution`.
+        The :class:`~cultivars_engine._internals._solutions._PerturbationSolution`.
 
     Raises:
         SpecificationError: If the order is not 1 or 2, or the equation

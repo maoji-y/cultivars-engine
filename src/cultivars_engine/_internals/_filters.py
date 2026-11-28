@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_filters.py
+# filepath: /src/cultivars_engine/_internals/_filters.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -28,7 +28,7 @@ probabilities and the log likelihood. It knows nothing about what produced
 the densities. A switching autoregression and a switching VAR both reduce
 to that array, which is why the filter is written once here and not inside
 either model. The backward pass is
-:func:`~cultivars.engine._internals._smoothers._kim_smoother`.
+:func:`~cultivars_engine._internals._smoothers._kim_smoother`.
 
 In symbols, with :math:`P_{ij} = \Pr(S_t = j \mid S_{t-1} = i)`, the vector
 :math:`f(y_t)` of regime-conditional densities and :math:`\odot` the
@@ -43,7 +43,7 @@ accumulates are
    \log L = \sum_{t} \log \mathbf{1}^\top \bigl( \xi_{t \mid t-1} \odot f(y_t) \bigr).
 
 The two probability paths are returned as a
-:class:`~cultivars.engine._internals._results._HamiltonFilterResult`.
+:class:`~cultivars_engine._internals._results._HamiltonFilterResult`.
 
 References:
     Hamilton, J. D. (1989). A new approach to the economic analysis of
@@ -98,7 +98,7 @@ def _hamilton_filter(
             length :math:`K`. Defaults to the ergodic distribution of ``transition``.
 
     Returns:
-        A :class:`~cultivars.engine._internals._results._HamiltonFilterResult`.
+        A :class:`~cultivars_engine._internals._results._HamiltonFilterResult`.
 
     Raises:
         DimensionError: If shapes are inconsistent.

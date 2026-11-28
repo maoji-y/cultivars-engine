@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_assessments.py
+# filepath: /src/cultivars_engine/_internals/_assessments.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -53,7 +53,7 @@ convention, testing :math:`1 - c_1 z - \cdots - c_q z^q`. A moving-average
 polynomial stored as :math:`\theta(L) = 1 + \theta_1 L + \cdots + \theta_q L^q` must be
 negated before it is passed, :meth:`_StabilityAssessment.is_invertible`
 included. The fitted results do this in
-:class:`~cultivars.engine._internals._mixins._InvertibilityMixin`; a direct
+:class:`~cultivars_engine._internals._mixins._InvertibilityMixin`; a direct
 caller has to do it by hand.
 
 Accuracy. The eigenvalues are those of a general real matrix
@@ -91,7 +91,7 @@ needs no second implementation.
 
 Layout. The record is a frozen dataclass and is re-exported under its public
 name as ``cultivars.diagnostics.stability.StabilityAssessment``. The
-companion is built by :func:`~cultivars.engine._core._matrices._companion_matrix`;
+companion is built by :func:`~cultivars_engine._core._matrices._companion_matrix`;
 ``_assess`` is the single classification kernel, and ``_trivial`` is the
 record of a recursion with no lags.
 

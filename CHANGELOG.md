@@ -11,6 +11,10 @@ recorded at the top of each entry.
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-11-28
+
+Pinned by cultivars 1.0.0a7.
+
 ### Added
 
 - `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ACCESSIBILITY.md`,
@@ -18,6 +22,25 @@ recorded at the top of each entry.
   empty placeholders.
 - Logo and banner artwork for the engine under `assets/`, with a variant
   for dark backgrounds.
+- A pull request template, and an issue chooser that sends reports about
+  public models to cultivars.
+
+### Changed
+
+- The package metadata describes the engine: `description` and `keywords`
+  in `pyproject.toml`, and `__description__` and `__summary__` in
+  `__about__.py`, which were cultivars' text or empty.
+- CI: the workflows copied from cultivars are repointed to this package.
+  The test workflow runs the docstring examples on Python 3.12 to 3.14,
+  the analysis workflow reads `src/cultivars_engine`, and the release
+  workflows look for `cultivars_engine-*` artifacts. cultivars' conda and
+  feedstock jobs are removed from the release workflow.
+
+### Removed
+
+- The `fedfred` and `matplotlib` requirements. The engine imports
+  neither. cultivars received `fedfred` through this package, so a
+  cultivars release that pins this engine obtains it elsewhere.
 
 ### Fixed
 
@@ -26,6 +49,16 @@ recorded at the top of each entry.
 - `*.pxd` is marked binary in `.gitattributes` and `assets/` is excluded
   from the pre-commit hooks, so the whitespace hooks no longer rewrite the
   Pixelmator sources as text.
+- Docstrings name `cultivars_engine._core` and
+  `cultivars_engine._internals` where 173 references across 26 files
+  still said `cultivars.engine._core` and `cultivars.engine._internals`,
+  and the `# filepath:` header of every source file gives its real path.
+- Docstring examples match what the split package prints and imports:
+  tracebacks name `cultivars_engine.exceptions`, `SummaryTable.__module__`
+  is `cultivars_engine.summary`, and examples import from
+  `cultivars_engine`. Seventeen examples that failed now pass.
+- The package docstring of `cultivars_engine` describes the engine. It
+  was cultivars' own.
 
 ## [0.0.3] - 2026-11-23
 

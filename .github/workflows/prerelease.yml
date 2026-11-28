@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${TAG#v}"
-          test -f "dist/cultivars-${version}.tar.gz" \
+          test -f "dist/cultivars_engine-${version}.tar.gz" \
             || { echo "::error::No sdist for ${version} in dist/ ($(ls dist))"; exit 1; }
           ls -la dist/
 
@@ -97,7 +97,7 @@ jobs:
           enable-cache: false
 
       - name: Publish to PyPI
-        run: uv publish --check-url https://pypi.org/simple/cultivars/ dist/*
+        run: uv publish --check-url https://pypi.org/simple/cultivars-engine/ dist/*
 
   sign-and-release:
     name: Sign and publish GitHub prerelease

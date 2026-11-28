@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_predictors.py
+# filepath: /src/cultivars_engine/_internals/_predictors.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -54,10 +54,10 @@ derivative are static methods on the record, not helpers of the engine,
 because the engine's analytic gradient must differentiate the same function
 the forward pass evaluates.
 
-Layout. Engines, :class:`~cultivars.engine._internals._engines.NumpyMLPEngine`
-among them, live in :mod:`~cultivars.engine._internals._engines` and return
-predictors; the fit records in :mod:`~cultivars.engine._internals._fits` carry
-them; the mean-function models in :mod:`~cultivars.engine._internals._models`
+Layout. Engines, :class:`~cultivars_engine._internals._engines.NumpyMLPEngine`
+among them, live in :mod:`~cultivars_engine._internals._engines` and return
+predictors; the fit records in :mod:`~cultivars_engine._internals._fits` carry
+them; the mean-function models in :mod:`~cultivars_engine._internals._models`
 consume them. :class:`MeanPredictor` has a public name because it appears in
 the signatures of :mod:`cultivars.univariate.mean_function`.
 """
@@ -100,7 +100,7 @@ class MeanPredictor(Protocol):
         wrong arguments or whose ``n_parameters`` is not an integer.
 
     See Also:
-        * :class:`~cultivars.engine._internals._engines.MeanFunctionEngine`
+        * :class:`~cultivars_engine._internals._engines.MeanFunctionEngine`
           -- the training contract whose ``fit`` returns one of these.
         * :class:`_FittedMLP` -- the reference implementation.
 
@@ -161,7 +161,7 @@ class _FittedMLP:
         m(x) = y_mean + y_scale * (act(z @ w1 + b1) @ w2 + b2)
 
     The record is what
-    :meth:`~cultivars.engine._internals._engines.NumpyMLPEngine.fit` returns
+    :meth:`~cultivars_engine._internals._engines.NumpyMLPEngine.fit` returns
     and is not meant to be built by hand. Construction validates nothing:
     the shapes are not checked against one another, ``activation`` is not
     checked against the two supported names, and the parameter count is

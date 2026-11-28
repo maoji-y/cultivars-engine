@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_smoothers.py
+# filepath: /src/cultivars_engine/_internals/_smoothers.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -39,7 +39,7 @@ quotient, the backward step is
 
 started from the last filtered vector :math:`\xi_{T \mid T}`. The marginal and
 pairwise probabilities are returned as a
-:class:`~cultivars.engine._internals._results._KimSmootherResult`.
+:class:`~cultivars_engine._internals._results._KimSmootherResult`.
 
 References:
     Kim, C.-J. (1994). Dynamic linear models with Markov-switching.
@@ -75,13 +75,13 @@ def _kim_smoother(
 
     Args:
         filter_result: The output of
-            :func:`~cultivars.engine._internals._filters._hamilton_filter` on
+            :func:`~cultivars_engine._internals._filters._hamilton_filter` on
             the same data.
         transition: The same row-stochastic ``(K, K)`` transition matrix used
             for filtering.
 
     Returns:
-        A :class:`~cultivars.engine._internals._results._KimSmootherResult`
+        A :class:`~cultivars_engine._internals._results._KimSmootherResult`
         with smoothed marginal and consecutive-pair regime probabilities. The
         pair array has ``T - 1`` entries, entry :math:`t` joining period
         :math:`t` with period :math:`t + 1`. The last period's smoothed
@@ -92,7 +92,7 @@ def _kim_smoother(
         IndexError: If the filter pass covers no periods.
 
     Example:
-        >>> from cultivars.engine._internals._filters import _hamilton_filter
+        >>> from cultivars_engine._internals._filters import _hamilton_filter
         >>> p = np.array([[0.95, 0.05], [0.10, 0.90]])
         >>> logd = np.log(np.array([[0.9, 0.1], [0.2, 0.8], [0.3, 0.7]]))
         >>> sm = _kim_smoother(_hamilton_filter(logd, p), p)

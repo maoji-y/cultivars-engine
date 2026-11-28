@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_objectives.py
+# filepath: /src/cultivars_engine/_internals/_objectives.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -179,7 +179,7 @@ class _Objective[P](ABC):
         Returns:
             One or more unconstrained parameter vectors. Most surfaces return a
             single warm start; a multi-modal surface returns a grid, and
-            :func:`~cultivars.engine._internals._solvers._solve` keeps the best result.
+            :func:`~cultivars_engine._internals._solvers._solve` keeps the best result.
         """
 
     @abstractmethod
@@ -202,7 +202,7 @@ class _Objective[P](ABC):
 
         Returns:
             The criterion value, or
-            :data:`~cultivars.engine._core._defaults._PENALTY` if the draw is
+            :data:`~cultivars_engine._core._defaults._PENALTY` if the draw is
             inadmissible or the evaluation fails numerically.
         """
 
@@ -503,7 +503,7 @@ class _FractionalIntegrationObjective(_Objective[_FractionalIntegrationParameter
 
         Returns:
             The parameter record. ``d`` comes back through ``tanh`` scaled by
-            :data:`~cultivars.engine._core._defaults._D_MAX`, which keeps the
+            :data:`~cultivars_engine._core._defaults._D_MAX`, which keeps the
             search unconstrained while confining ``d`` to the range where the
             filter converges.
         """
@@ -1719,7 +1719,7 @@ class _NonlinearLikelihoodObjective[P](_Objective[P]):
     """A Gaussian-approximation likelihood surface over the nonlinear substrate.
 
     Subclasses supply the map from a parameter record to a
-    :class:`~cultivars.engine._internals._substrates._NonlinearStateSpace` and
+    :class:`~cultivars_engine._internals._substrates._NonlinearStateSpace` and
     the criterion runs the named filter -- extended or unscented -- and negates
     its log-likelihood. Both filters produce a *deterministic* surface, so the
     L-BFGS-B default of the base class applies unchanged; what they produce is
@@ -1801,14 +1801,14 @@ class _ParticleLikelihoodObjective(_Objective[npt.NDArray[np.float64]]):
     quasi-Newton method. The maximizer is a *simulated* maximum-likelihood
     estimator whose error shrinks with the particle count; the
     research-grade alternative on the same likelihood estimate is the
-    particle chain in :mod:`cultivars.engine._internals._chains`, and the
+    particle chain in :mod:`cultivars_engine._internals._chains`, and the
     docstrings of every public model that offers this path point there.
 
     Attributes:
         data: The observations.
         build: Map from the unconstrained vector to the system. May raise
-            :class:`~cultivars.exceptions.SpecificationError` or
-            :class:`~cultivars.exceptions.NumericalError`, which the criterion
+            :class:`~cultivars_engine.exceptions.SpecificationError` or
+            :class:`~cultivars_engine.exceptions.NumericalError`, which the criterion
             reports as the penalty.
         theta0: The single warm start, in the unconstrained space.
         n_particles: Particles per evaluation.
@@ -1827,8 +1827,8 @@ class _ParticleLikelihoodObjective(_Objective[npt.NDArray[np.float64]]):
     build: Callable[[npt.NDArray[np.float64]], _NonlinearStateSpace]
     """Map from the unconstrained vector to the system.
 
-    May raise :class:`~cultivars.exceptions.SpecificationError` or
-    :class:`~cultivars.exceptions.NumericalError`, which the criterion reports
+    May raise :class:`~cultivars_engine.exceptions.SpecificationError` or
+    :class:`~cultivars_engine.exceptions.NumericalError`, which the criterion reports
     as the penalty.
     """
     theta0: npt.NDArray[np.float64]
@@ -2065,7 +2065,7 @@ class _PerturbationObjective(_Objective[npt.NDArray[np.float64]]):
     """Deterministic-filter likelihood surface of a perturbation model.
 
     Lives beside the engine rather than in
-    :mod:`~cultivars.engine._internals._objectives` because its criterion is
+    :mod:`~cultivars_engine._internals._objectives` because its criterion is
     the engine's own ``_loglikelihood``: the surface is a closure over a model
     specification, not over a parameter record.
 

@@ -69,7 +69,7 @@ Known exceptions to this are listed under [Known Gaps](#known-gaps).
 
 ## Known Gaps
 
-These are accurate as of 2026-11-26.
+These are accurate as of 2026-11-28.
 
 | #   | Gap                                                                                                                                                                            | Effect                                                                                                                                                 |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -78,9 +78,8 @@ These are accurate as of 2026-11-26.
 | 3   | The HTML repr sets a fixed monospace font at `0.85em`.                                                                                                                         | Text is smaller than the surrounding notebook text. It scales with browser zoom.                                                                       |
 | 4   | Some raw `numpy.linalg.LinAlgError` exceptions escape without being re-raised as `NumericalError`.                                                                             | The message is NumPy's, does not name the argument, and is not caught by `except CultivarsError`.                                                      |
 | 5   | A few docstrings are cut off mid-sentence (for example the `Returns` section of `filter` in `_internals/_substrates.py`, which ends at "A").                                   | Incomplete help text, easy to miss with a screen reader.                                                                                               |
-| 6   | Many docstrings still name modules by their pre-split path, `cultivars.engine._core` and `cultivars.engine._internals` (173 occurrences in 26 files).                          | Wrong navigation targets in documentation text and, later, broken cross-references on the reference site.                                              |
-| 7   | No assistive-technology testing has been done on any surface.                                                                                                                  | Everything above comes from reading source and computing contrast, not from using a screen reader, magnifier or voice control.                         |
-| 8   | The import error raised when `pandas` or `polars` is missing is a plain `ImportError`, and its install hint names `cultivars[pandas]` even when the engine is installed alone. | Correct for cultivars users; slightly misleading for anyone using the engine directly.                                                                 |
+| 6   | No assistive-technology testing has been done on any surface.                                                                                                                  | Everything above comes from reading source and computing contrast, not from using a screen reader, magnifier or voice control.                         |
+| 7   | The import error raised when `pandas` or `polars` is missing is a plain `ImportError`, and its install hint names `cultivars[pandas]` even when the engine is installed alone. | Correct for cultivars users; slightly misleading for anyone using the engine directly.                                                                 |
 
 ## Reporting a Barrier
 

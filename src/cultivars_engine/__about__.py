@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/__about__.py
+# filepath: /src/cultivars_engine/__about__.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -22,9 +22,12 @@
 r"""Package metadata for cultivars-engine."""
 
 __title__ = "cultivars-engine"
-__description__ = ""
-__summary__ = ""
-__version__ = "0.0.3"
+__description__ = (
+    "The numerical engine behind cultivars: primitives, state-space substrates, estimators,"
+    " samplers and result records for research-grade time series econometrics."
+)
+__summary__ = "The numerical engine behind cultivars."
+__version__ = "0.0.4"
 __copyright__ = "Copyright (c) 2026 Nikhil Sunder"
 __author__ = "Nikhil Sunder"
 __email__ = "nsunder724@gmail.com"

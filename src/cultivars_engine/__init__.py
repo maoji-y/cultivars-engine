@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/__init__.py
+# filepath: /src/cultivars_engine/__init__.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -19,78 +19,59 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Cultivars: research-grade time series econometrics, from ARIMA to state space.
+"""cultivars-engine: the numerical engine beneath cultivars.
 
-The package covers the working range of applied macroeconometrics and
-financial time series: univariate conditional-mean and
-conditional-variance models, vector autoregressions in reduced,
-structural, Bayesian, large-dimensional and nonlinear forms, the
-state-space engines beneath them, the diagnostics that precede a fit
-and the forecast evaluation that follows one, frequency-domain and
-wavelet views of both data and fitted systems, and the Bayesian
-workflow around any sampler. The workflow the layout follows runs in
-the order an analysis does. Diagnose the series -- unit roots,
-cointegration, breaks, seasonality, nonlinearity -- before choosing a
-model; fit the model and read its result, whose summary states its own
-caveats; evaluate the forecast against outcomes and against rivals;
-and, where the question is one of frequency or of a hidden state, read
-the same fitted object through the spectral and state-space views
-rather than fitting something else.
+This distribution holds what sits under the public models of cultivars:
+the primitives that know nothing about any model, and the model
+machinery the public classes subclass, call and re-export. It is
+published on its own so that it can be released, typed and tested
+separately, and every cultivars release pins exactly one release of it.
+It is not the package to install for modelling. Install cultivars,
+which brings along the engine release it was built against.
 
-The package has one rule that every subpackage keeps: a fitted result
-is a record, not a handle. Every ``fit`` returns a frozen dataclass
-carrying the estimates, the data needed to forecast or simulate from
-them, and a ``summary`` whose notes say what the numbers assume; the
-model object that produced it holds only the specification. That is
-what lets a result be handed to any consumer that reads its surface --
-a backtest, a spectral density, a structural identification, a model
-comparison -- without the consumer knowing which model fitted it, and
-what keeps a number from a model and a number from the data as
-distinct types wherever the two could be confused.
+The package has one rule that every module keeps: imports run downward
+only. ``_core`` imports from ``numpy``, ``scipy``, the standard library
+and :mod:`~cultivars_engine.exceptions`; ``_internals`` imports from
+``_core``; nothing here imports from ``cultivars``. A symbol belongs in
+``_core`` when it has more than one consumer and can be stated without
+reference to a model class, and in ``_internals`` the moment it knows
+what a model is.
 
-Each subpackage is a namespace of leaf modules, and names are imported
-from the leaf: ``from cultivars.univariate.box_jenkins import ARIMA``,
-``from cultivars.multivariate.reduced_form.vector_autoregression import
-VAR``. Nothing below the subpackage level is re-exported here or in the
-subpackage inits, so an import path names the model family, the
-specification, and the class, and reads as the specification it is.
+Almost every name is private. The two layers and everything in them
+carry a leading underscore and no compatibility promise: a name, a
+signature or a numerical detail can change in any release, which is
+why cultivars pins the engine exactly and why any other code that
+imports from them must do the same. The three public modules are the
+exception. cultivars re-exports them as ``cultivars.exceptions``,
+``cultivars.summary`` and ``cultivars.typing``, the classes are the
+same objects under either import path, and their stability follows
+cultivars' policy.
 
-Layout. :mod:`~cultivars.univariate` holds the single-series models,
-:mod:`~cultivars.multivariate` the vector models in five families
-(``reduced_form``, ``structural``, ``large_dim``, ``nonlinear``,
-``regime_switching``), and :mod:`~cultivars.state_space` the
-linear-Gaussian, switching and nonlinear engines both build on.
-:mod:`~cultivars.diagnostics` is what to check before and after a fit,
-:mod:`~cultivars.forecast` how to grade a forecast,
-:mod:`~cultivars.spectral` the frequency-domain views and filters, and
-:mod:`~cultivars.bayes` the priors, chain diagnostics, posterior checks,
-evidence and combination that surround a sampler.
-:mod:`~cultivars.typing` holds the categorical option aliases,
-:mod:`~cultivars.exceptions` the error hierarchy every module raises
-from, and :mod:`~cultivars.engine` exposes the private ``_core`` and
-``_internals`` layers for anyone extending the package.
+Layout. :mod:`~cultivars_engine._core` is the primitive layer:
+validators, matrix and lag-polynomial routines, estimators,
+single-draw sampling primitives, transforms and reparameterizations,
+spectra, wavelets, scoring rules, the value objects behind every
+summary, structural protocols and package-wide defaults.
+:mod:`~cultivars_engine._internals` is the model layer: the state-space
+substrates with their filters and smoothers, objectives, solvers,
+priors, simulators, the fit, posterior and result records, the
+protected base classes the public models subclass and the mixins
+results take behavior from. :mod:`~cultivars_engine.exceptions` holds
+the error hierarchy every module raises from,
+:mod:`~cultivars_engine.summary` the records every ``summary()`` and
+``information_criteria`` returns, and :mod:`~cultivars_engine.typing`
+the aliases for categorical options.
 
 Example:
-    Diagnose, difference, fit, and evaluate, each step from its leaf
-    module:
+    The public modules work without cultivars installed:
 
-    >>> import numpy as np
-    >>> from cultivars.diagnostics.unit_roots import adf
-    >>> from cultivars.univariate.box_jenkins import ARIMA
-    >>> from cultivars.multivariate.reduced_form.vector_autoregression import VAR
-    >>> from cultivars.forecast.backtest import Backtest
-    >>> rng = np.random.default_rng(0)
-    >>> level = np.cumsum(0.1 + rng.standard_normal(200))
-    >>> bool(adf(level).reject(alpha=0.05)), bool(adf(np.diff(level)).reject(alpha=0.05))
-    (False, True)
-    >>> arima = ARIMA(level, order=(1, 1, 0)).fit()
-    >>> arima.order, bool(0.0 < arima.beta[0] < 0.2)
-    ((1, 1, 0), True)
-    >>> panel = np.column_stack([np.diff(level), rng.standard_normal(199)])
-    >>> VAR(panel, order=1).fit().forecast(4).shape
-    (4, 2)
-    >>> Backtest(panel, lambda w: VAR(w, order=1).fit(), start=150).run().n_origins
-    49
+    >>> from cultivars_engine.exceptions import CultivarsError, SpecificationError
+    >>> issubclass(SpecificationError, CultivarsError), issubclass(SpecificationError, ValueError)
+    (True, True)
+    >>> from cultivars_engine.summary import InformationCriteria
+    >>> ic = InformationCriteria.from_likelihood(llf=-120.5, nobs=200, n_params=4)
+    >>> round(ic.aic, 2), round(ic.bic, 2), round(ic.hqic, 2)
+    (249.0, 262.19, 254.34)
 """
 
 from __future__ import annotations

@@ -76,7 +76,7 @@ uv add "cultivars-engine==0.0.3"
 
 Do not install a different engine version beside an installed `cultivars`. The resolver will refuse, and forcing it leaves a `cultivars` that imports names the engine no longer has.
 
-The engine's own code imports `numpy` and `scipy`, and `pandas` or `polars` only for the `to_pandas()` and `to_polars()` conveniences. The 0.0.3 metadata also declares `fedfred` and `matplotlib`. The engine imports neither. `fedfred` is used by `cultivars.data` and reaches cultivars through this package; `matplotlib` is not imported by either package at runtime.
+The engine's own code imports `numpy` and `scipy`, and `pandas` or `polars` only for the `to_pandas()` and `to_polars()` conveniences. Releases up to 0.0.3 also declared `fedfred` and `matplotlib`, which the engine never imported. Both requirements are removed in the development tree, so an install of the next release brings in `numpy` and `scipy` alone.
 
 ## A quick check
 
@@ -140,7 +140,7 @@ uv run ruff check src && uv run ruff format --check src
 uv run mypy src
 ```
 
-The engine has no test tree of its own yet. It is exercised today through cultivars' docstring examples, so a change here should be run against a cultivars checkout before it is proposed. [CONTRIBUTING.md](https://github.com/nikhilxsunder/cultivars-engine/blob/main/CONTRIBUTING.md) gives the commands, the layering rules for `_core` and `_internals`, and what a change that crosses the package boundary has to include. [ROADMAP.md](https://github.com/nikhilxsunder/cultivars-engine/blob/main/ROADMAP.md) lists the test, documentation and CI work scheduled for this repository.
+The engine has no test tree of its own yet. CI runs its docstring examples, and the public models exercise it through cultivars' own examples, so a change here should also be run against a cultivars checkout before it is proposed. [CONTRIBUTING.md](https://github.com/nikhilxsunder/cultivars-engine/blob/main/CONTRIBUTING.md) gives the commands, the layering rules for `_core` and `_internals`, and what a change that crosses the package boundary has to include. [ROADMAP.md](https://github.com/nikhilxsunder/cultivars-engine/blob/main/ROADMAP.md) lists the test, documentation and CI work scheduled for this repository.
 
 ## Citation
 

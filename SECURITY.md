@@ -76,7 +76,7 @@ The engine is a numerical compute library, not a service or a client. It receive
 1. **Resource exhaustion.** Extreme lag orders, system dimensions or draw counts can exhaust memory or CPU. Validators in `_core._validators` check orders, shapes and counts for consistency and raise `SpecificationError` or `DimensionError` before work is allocated. They enforce floors and conformability, not a general ceiling on problem size; a caller that accepts specifications from an untrusted party must bound them itself.
 2. **Malformed or non-finite input.** Rank, shape and finiteness are checked where data enters, and a failure raises a specific exception. The package does not continue on bad input.
 3. **Information in error messages.** The convention at every raise site is to state the argument, what was expected and what was got, as a name, a shape or a scalar. Data arrays are not echoed into messages.
-4. **Dependency vulnerabilities.** The engine's code imports only `numpy` and `scipy`, with `pandas` and `polars` optional. Dependabot is configured for the Python dependencies and the GitHub Actions in this repository, and a dependency-review workflow runs on pull requests. The 0.0.3 metadata also declares `fedfred` and `matplotlib`, which the engine does not import. They are installed with it all the same, so they are part of what an install of the engine brings in.
+4. **Dependency vulnerabilities.** The engine's code imports only `numpy` and `scipy`, with `pandas` and `polars` optional. Dependabot is configured for the Python dependencies and the GitHub Actions in this repository, and a dependency-review workflow runs on pull requests. Releases up to 0.0.3 also declare `fedfred` and `matplotlib`, which the engine does not import; they are installed with those releases all the same. Both requirements are removed in the development tree.
 5. **Build and release supply chain.** See the next two sections for what is and is not in place.
 
 ## Security Measures
@@ -91,9 +91,9 @@ In place today:
 
 Not yet in place:
 
-- The engine has no test suite of its own, so there is no automated regression check in this repository.
-- The lint, test and release workflows were copied from cultivars and are being repointed. Until then they do not gate changes here.
-- `bandit` and `pip-audit` are in the `lint` dependency group but are not run automatically.
+- The engine has no test suite of its own. The automated check in this repository is its docstring examples, which the test workflow runs on Python 3.12 to 3.14.
+- The lint and type-check steps in the `analyze` workflow are advisory and do not fail the job, so they do not gate a change yet.
+- `bandit` and `pip-audit` run in the `analyze` workflow, also as advisory steps.
 
 ## Software Delivery
 

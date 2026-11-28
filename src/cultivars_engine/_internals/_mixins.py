@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_mixins.py
+# filepath: /src/cultivars_engine/_internals/_mixins.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -344,7 +344,7 @@ class _ComparisonMixin:
             unrestricted: The nesting model, with at least as many parameters.
 
         Returns:
-            The :class:`~cultivars.engine._internals._tests._LikelihoodRatioTest` verdict.
+            The :class:`~cultivars_engine._internals._tests._LikelihoodRatioTest` verdict.
 
         Raises:
             SpecificationError: If ``unrestricted`` does not have strictly more
@@ -803,7 +803,7 @@ class _VectorInferenceMixin:
             effect: The equation the restriction is applied to.
 
         Returns:
-            A :class:`~cultivars.engine._internals._tests._WaldTest` naming the non-causality null.
+            A :class:`~cultivars_engine._internals._tests._WaldTest` naming the non-causality null.
 
         Raises:
             SpecificationError: If either name is unknown, they are the same
@@ -833,7 +833,7 @@ class _VectorInferenceMixin:
                 every degree of freedom.
 
         Returns:
-            The :class:`~cultivars.engine._internals._tests._WaldTest`.
+            The :class:`~cultivars_engine._internals._tests._WaldTest`.
             Rejection means the lag order is too short, so every other quantity
             here -- impulse responses included -- is computed from a
             misspecified system.
@@ -873,7 +873,7 @@ class _VectorInferenceMixin:
             variable: Name of the equation to test.
 
         Returns:
-            The :class:`~cultivars.engine._internals._tests._WaldTest` with two degrees of freedom.
+            The :class:`~cultivars_engine._internals._tests._WaldTest` with two degrees of freedom.
 
         Raises:
             SpecificationError: If ``variable`` is not in ``names``.
@@ -910,7 +910,7 @@ class _VectorInferenceMixin:
             lags: Number of squared-residual lags in the auxiliary regression.
 
         Returns:
-            The :class:`~cultivars.engine._internals._tests._WaldTest` with
+            The :class:`~cultivars_engine._internals._tests._WaldTest` with
             ``lags`` degrees of freedom.
 
         Raises:
@@ -1130,7 +1130,7 @@ class _VectorPropagationMixin:
 
         Returns:
             The
-            :class:`~cultivars.engine._internals._assessments._StabilityAssessment`;
+            :class:`~cultivars_engine._internals._assessments._StabilityAssessment`;
             the process is stable, and so has a convergent moving-average
             representation, exactly when every companion eigenvalue lies inside
             the unit circle. Every other method here presumes that: an impulse

@@ -1,4 +1,4 @@
-# filepath: /src/cultivars/engine/_internals/_solutions.py
+# filepath: /src/cultivars_engine/_internals/_solutions.py
 #
 # Copyright (c) 2026 Nikhil Sunder
 #
@@ -23,7 +23,7 @@
 
 One record, :class:`_PerturbationSolution`, holding the Taylor coefficients
 of the state transition and the control policy around the deterministic
-steady state. The solver in :mod:`~cultivars.engine._internals._solvers`
+steady state. The solver in :mod:`~cultivars_engine._internals._solvers`
 produces it; the emitters turn it into a state space, the simulators iterate
 it, and the posterior record recomputes it draw by draw.
 
