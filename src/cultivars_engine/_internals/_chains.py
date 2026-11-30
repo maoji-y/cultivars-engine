@@ -1,6 +1,6 @@
 # filepath: /src/cultivars_engine/_internals/_chains.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -295,7 +295,7 @@ class _ParticleMarginalChain:
 
         The filter validates its own arguments with
         :class:`~cultivars_engine.exceptions.SpecificationError`, so an unrecognized ``method``, an
-        ``n_particles`` below 2, an ``ess_threshold`` outside ``(0, 1]``, or
+        ``n_particles`` below 1, an ``ess_threshold`` outside ``(0, 1]``, or
         a partially observed data row falls under the second rule and makes
         every point inadmissible. Exceptions outside that list,
         :class:`~cultivars_engine.exceptions.DimensionError` among them, propagate.

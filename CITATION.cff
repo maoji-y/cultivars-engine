@@ -7,6 +7,10 @@ authors:
   - family-names: Sunder
     given-names: Nikhil
     email: nsunder724@gmail.com
+  - family-names: Bernardin
+    given-names: John
+    email: jbbernardin725@gmail.com
+    orcid: "https://orcid.org/0009-0009-8157-2337"
 license: MIT
 repository-code: "https://github.com/nikhilxsunder/cultivars-engine"
 url: "https://github.com/nikhilxsunder/cultivars-engine"
@@ -24,6 +28,10 @@ preferred-citation:
     - family-names: Sunder
       given-names: Nikhil
       email: nsunder724@gmail.com
+    - family-names: Bernardin
+      given-names: John
+      email: jbbernardin725@gmail.com
+      orcid: "https://orcid.org/0009-0009-8157-2337"
   year: 2026
   doi: 10.5281/zenodo.23028870
   url: "https://github.com/nikhilxsunder/cultivars"

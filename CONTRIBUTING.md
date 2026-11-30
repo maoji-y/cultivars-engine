@@ -73,7 +73,7 @@ The engine has two private layers and three public modules. The rules are enforc
 
 ## Coding Standards
 
-- **Module header.** Every `.py` file begins with the MIT header (copyright 2026 Nikhil Sunder), then the module docstring, then `from __future__ import annotations`.
+- **Module header.** Every `.py` file begins with the MIT header (copyright 2026 Nikhil Sunder and John Bernardin), then the module docstring, then `from __future__ import annotations`.
 - **Style.** `ruff format` and `ruff check` with the rule set in `pyproject.toml` (`E`, `F`, `W`, `I`, `B`, `UP`, `SIM`, `RUF`, `ANN`, `D`; line length 100).
 - **Types.** Complete annotations on every parameter and return value, private or not. Respect superclass contracts, use proper overloads, and do not weaken `Optional` defaults. The package ships `py.typed`, so cultivars and its users type-check against these annotations.
 - **Docstrings.** Google style on every module, class and function, with a doctest example where it clarifies behavior. Document parameters, return values and every exception raised. Mathematical content uses LaTeX in a raw docstring.
@@ -211,7 +211,7 @@ Versioning: the engine is in `0.0.x`. Until further notice any release may chang
 
 ## License
 
-By contributing to cultivars-engine, you agree that your contributions will be licensed under the project's [MIT License](LICENSE). Every source file carries the MIT header (copyright 2026 Nikhil Sunder).
+By contributing to cultivars-engine, you agree that your contributions will be licensed under the project's [MIT License](LICENSE). Every source file carries the MIT header (copyright 2026 Nikhil Sunder and John Bernardin).
 
 ## Security Vulnerability Reporting
 

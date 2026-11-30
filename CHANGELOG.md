@@ -11,6 +11,48 @@ recorded at the top of each entry.
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-11-29
+
+Pinned by cultivars 1.0.0a8.
+
+### Added
+
+- `cultivars_engine.warnings`, the warning hierarchy. `CultivarsWarning`
+  is the base class: a `UserWarning` that no site emits directly, so one
+  filter on it silences, records or promotes every warning the package
+  emits on purpose and leaves those from `numpy` and `scipy` alone.
+- `DegenerateCaseWarning`, for an argument inside its permitted range
+  that collapses a method to a limiting case, such as a particle filter
+  asked for one particle. Nothing in the engine emits it yet.
+
+### Changed
+
+- `StabilityWarning` and `ExperimentalWarning` move from
+  `cultivars_engine.exceptions` to `cultivars_engine.warnings`. They are
+  no longer importable from `cultivars_engine.exceptions`, which now
+  holds the four exception classes only.
+- `StabilityWarning` and `ExperimentalWarning` derive from
+  `CultivarsWarning`. Both were direct `UserWarning` subclasses and are
+  still `UserWarning`s, so filters written against that class keep
+  working.
+- John Bernardin joins Nikhil Sunder as maintainer and co-author. The
+  copyright notice names both in `LICENSE`, in every MIT file header and
+  in `__about__.__copyright__`; `__author__` and `__email__` list both;
+  `pyproject.toml` gains a `maintainers` field; and `.github/CODEOWNERS`
+  assigns every path to both.
+- `CITATION.cff` lists John Bernardin as second author, with his ORCID,
+  in the engine's own entry and in the preferred citation of cultivars,
+  and the BibTeX entry in the README matches it.
+
+### Fixed
+
+- `_NonlinearStateSpace.particle_filter` and `particle_smoother` accept
+  `n_particles=1` (#166). Both raised `SpecificationError` below 2. One
+  particle is the single-draw case that `DegenerateCaseWarning`
+  describes; the engine accepts it without warning.
+- The Chung (1999) reference in `_arch_infinity_weights` names its
+  venue, a National Taiwan University working paper (#23).
+
 ## [0.0.4] - 2026-11-28
 
 Pinned by cultivars 1.0.0a7.

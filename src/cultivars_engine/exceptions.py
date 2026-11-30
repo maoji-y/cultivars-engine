@@ -1,6 +1,6 @@
 # filepath: /src/cultivars_engine/exceptions.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -87,10 +87,8 @@ from __future__ import annotations
 __all__ = [
     "CultivarsError",
     "DimensionError",
-    "ExperimentalWarning",
     "NumericalError",
     "SpecificationError",
-    "StabilityWarning",
 ]
 
 
@@ -219,62 +217,4 @@ class NumericalError(CultivarsError, RuntimeError):
         ... except RuntimeError:
         ...     print("computation handler")
         computation handler
-    """
-
-
-class StabilityWarning(UserWarning):
-    """The warning category for a fitted model that is non-stationary.
-
-    A fit that converged to a companion matrix with a root on or outside
-    the unit circle is still a fit -- the estimates are reported, and the
-    result's ``is_stable`` and ``stability_check()`` say what it found
-    -- but forecasts, impulse responses and spectral densities from it
-    are not the objects their names promise. This is the category a
-    layer uses when it chooses to warn about that rather than refuse; a
-    ``UserWarning`` rather than a :class:`CultivarsError` because
-    nothing has failed. Filter it with :func:`warnings.filterwarnings`
-    when the non-stationarity is the point of the exercise. Results
-    also report instability in their summary notes, which are not
-    affected by the filter.
-
-    See Also:
-        * :class:`NumericalError` -- raised, not warned, when a
-          computation *requires* stationarity and does not have it.
-
-    Example:
-        The category can be silenced or promoted on its own, leaving
-        other warnings alone:
-
-        >>> import warnings
-        >>> with warnings.catch_warnings(record=True) as caught:
-        ...     warnings.simplefilter("always")
-        ...     warnings.warn("root on the unit circle", StabilityWarning)
-        >>> issubclass(caught[0].category, UserWarning), caught[0].category.__name__
-        (True, 'StabilityWarning')
-        >>> with warnings.catch_warnings(record=True) as caught:
-        ...     warnings.simplefilter("always")
-        ...     warnings.filterwarnings("ignore", category=StabilityWarning)
-        ...     warnings.warn("root on the unit circle", StabilityWarning)
-        ...     warnings.warn("something else", UserWarning)
-        >>> [w.category.__name__ for w in caught]
-        ['UserWarning']
-    """
-
-
-class ExperimentalWarning(UserWarning):
-    """Raised once when :mod:`cultivars.experimental` is imported.
-
-    The experimental subpackage holds models from recent papers under a
-    looser contract than the rest of the package: a name there may change
-    or be removed in any minor release. The warning is a ``UserWarning``
-    so that it is shown by default, and its own class so that it can be
-    silenced precisely once the terms are accepted.
-
-    Example:
-        >>> import warnings
-        >>> with warnings.catch_warnings(record=True) as caught:
-        ...     warnings.simplefilter("always")
-        ...     warnings.warn("unstable", ExperimentalWarning)
-        >>> caught[0].category.__name__
-        'ExperimentalWarning'
     """

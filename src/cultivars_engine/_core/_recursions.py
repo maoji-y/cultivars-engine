@@ -1,6 +1,6 @@
 # filepath: /src/cultivars_engine/_core/_recursions.py
 #
-# Copyright (c) 2026 Nikhil Sunder
+# Copyright (c) 2026 Nikhil Sunder and John Bernardin
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -147,6 +147,7 @@ def _arch_infinity_weights(
 
     References:
         Chung, C.-F. (1999). Estimating the fractionally integrated GARCH model.
+        Working paper, National Taiwan University.
     """
     delta = -_fractional_difference_weights(d, truncation + 1)[1:]
     lam = np.empty(truncation, dtype=np.float64)
