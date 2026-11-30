@@ -3132,7 +3132,11 @@ class _VectorErrorCorrectionModel[R](_VectorAutoRegressionModel[R]):
             fittedvalues=least_squares.fittedvalues,
             llf=least_squares.llf,
             nobs=least_squares.nobs,
-            n_params=k * least_squares.width + k * (k + 1) // 2,
+            # The regression spends ``k * width`` (alpha included); beta adds the
+            # ``rank * (k_cointegrating - rank)`` entries its normalization leaves free.
+            n_params=(
+                k * least_squares.width + rank * (self.k_cointegrating - rank) + k * (k + 1) // 2
+            ),
         )
 
     def _levels_blocks(
