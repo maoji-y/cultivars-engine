@@ -19,7 +19,7 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-r"""Tests for the error-correction parameter count.
+r"""Tests for Box-Jenkins and vector error-correction models.
 
 A VECM of rank :math:`r` restricts the :math:`k \times K_c` long-run matrix of
 the levels VAR to rank :math:`r`, which removes :math:`(k - r)(K_c - r)` free
@@ -32,15 +32,22 @@ from __future__ import annotations
 
 import numpy as np
 import numpy.typing as npt
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from cultivars_engine._core._types import CointegrationTrend, Trend
-from cultivars_engine._internals._fits import _VectorAutoRegressionFit, _VectorErrorCorrectionFit
+from cultivars_engine._internals._fits import (
+    _BoxJenkinsFit,
+    _VectorAutoRegressionFit,
+    _VectorErrorCorrectionFit,
+)
 from cultivars_engine._internals._models import (
+    _BoxJenkinsModel,
     _VectorAutoRegressionModel,
     _VectorErrorCorrectionModel,
 )
+from cultivars_engine.exceptions import SpecificationError
 
 _CASES: tuple[CointegrationTrend, ...] = (
     "none",
@@ -58,6 +65,18 @@ _LEVELS_TREND: dict[CointegrationTrend, Trend] = {
     "restricted_trend": "ct",
     "trend": "ct",
 }
+
+
+class _SARIMAX(_BoxJenkinsModel[_BoxJenkinsFit]):
+    """Concrete SARIMAX that returns the engine fit record."""
+
+    def fit(self) -> _BoxJenkinsFit:
+        """Return the family fit.
+
+        Returns:
+            The maximum-likelihood fit record.
+        """
+        return self._fit_family()
 
 
 class _VAR(_VectorAutoRegressionModel[_VectorAutoRegressionFit]):
@@ -97,6 +116,16 @@ def _random_walks(nobs: int, k: int, seed: int = 0) -> npt.NDArray[np.float64]:
     """
     rng = np.random.default_rng(seed)
     return np.cumsum(rng.standard_normal((nobs, k)), axis=0)
+
+
+def test_box_jenkins_names_malformed_seasonal_order() -> None:
+    """Report the seasonal argument when its tuple has the wrong length."""
+    with pytest.raises(SpecificationError, match=r"^seasonal_order must have 4 elements"):
+        _SARIMAX(
+            np.arange(12.0),
+            order=(0, 0, 0),
+            seasonal_order=(0, 0, 0),  # type: ignore[arg-type]  # Exercise invalid input.
+        )
 
 
 @settings(max_examples=60, deadline=None)

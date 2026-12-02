@@ -13,6 +13,8 @@ recorded at the top of each entry.
 
 ### Fixed
 
+- The Box-Jenkins specification error for a tuple of the wrong length names
+  `seasonal_order` when that is the argument at fault (#103).
 - `_VectorErrorCorrectionModel._fit_family` counts the free entries of
   `beta` in `n_params` (#131). It counted `alpha` and the short-run
   regression but not the `rank * (k_cointegrating - rank)` entries the
